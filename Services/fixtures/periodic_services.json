@@ -1,0 +1,14 @@
+[
+  {"model": "Services.service", "pk": 1, "fields": {"name": "کاشت ناخن", "is_periodic": true, "reminder_days": 20, "reminder_text": "سلام {customer_name}، زمان ترمیم ناخن‌های شما فرا رسیده است. لطفاً برای نوبت‌گیری تماس بگیرید."}},
+  {"model": "Services.service", "pk": 2, "fields": {"name": "ژلیش ناخن", "is_periodic": true, "reminder_days": 21, "reminder_text": "سلام {customer_name}، زمان ترمیم ژلیش ناخن شما فرا رسیده است."}},
+  {"model": "Services.service", "pk": 3, "fields": {"name": "لمینت ناخن", "is_periodic": true, "reminder_days": 21}},
+  {"model": "Services.service", "pk": 4, "fields": {"name": "رنگ مو", "is_periodic": true, "reminder_days": 56}},
+  {"model": "Services.service", "pk": 5, "fields": {"name": "هایلایت مو", "is_periodic": true, "reminder_days": 90}},
+  {"model": "Services.service", "pk": 6, "fields": {"name": "کراتین مو", "is_periodic": true, "reminder_days": 180}},
+  {"model": "Services.service", "pk": 7, "fields": {"name": "اکستنشن مژه", "is_periodic": true, "reminder_days": 21}},
+  {"model": "Services.service", "pk": 8, "fields": {"name": "لیفت مژه", "is_periodic": true, "reminder_days": 42}},
+  {"model": "Services.service", "pk": 9, "fields": {"name": "لمینت ابرو", "is_periodic": true, "reminder_days": 35}},
+  {"model": "Services.service", "pk": 10, "fields": {"name": "میکروبلیدینگ ابرو", "is_periodic": true, "reminder_days": 180}},
+  {"model": "Services.service", "pk": 11, "fields": {"name": "پاکسازی پوست", "is_periodic": true, "reminder_days": 28}},
+  {"model": "Services.service", "pk": 12, "fields": {"name": "وکس بدن", "is_periodic": true, "reminder_days": 28}}
+]

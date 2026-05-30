@@ -1,0 +1,14 @@
+{
+  "app": "accounting-beauty-salon",
+  "platform": "django",
+  "port": 8000,
+  "buildCommand": "pip install -r requirements.txt",
+  "startCommand": "gunicorn --pid /tmp/gunicorn.pid --worker-tmp-dir /tmp --bind 0.0.0.0:8000 --workers 2 --timeout 90 --log-level debug accounting.wsgi:application",
+  "disks": [{"name": "media", "mountTo": "/code/media"}],
+  "build": {
+        "timeout": 3600
+    },
+    "hooks": {
+        "post-build": "python manage.py collectstatic --noinput"
+    }
+}

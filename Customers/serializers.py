@@ -1,0 +1,214 @@
+from rest_framework import serializers
+from drf_dynamic_fields import DynamicFieldsMixin  # ← اضافه کنید
+from django.utils import timezone
+from .models import Customer, Appointment,ServiceRating, CustomerBusiness
+from Services.serializers import ServiceSerializer
+from Staff.serializers import StaffSerializer
+from Services.models import Service
+from datetime import datetime, timedelta  # ✅ اضافه کن
+from django.db.models import Sum  # ✅ اضافه کن
+
+
+class CustomerSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # ← اضافه کنید
+    full_name = serializers.SerializerMethodField()
+    businesses_info = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = Customer
+        fields = ['id', 'first_name', 'last_name', 'full_name', 'phone_number', 
+                  'gender', 'notes', 'total_visits', 'total_spent', 
+                  'rating', 'businesses_info', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'total_visits', 'total_spent', 'rating', 'businesses_info', 'created_at', 'updated_at']
+    
+    def get_full_name(self, obj):
+        return f"{obj.first_name or ''} {obj.last_name or ''}".strip()
+    
+    def get_businesses_info(self, obj):
+        businesses = obj.businesses.all()
+        return [{'id': b.id, 'name': b.name} for b in businesses]
+    
+    def validate_phone_number(self, value):
+        if not value.startswith('09') or len(value) != 11 or not value.isdigit():
+            raise serializers.ValidationError("شماره موبایل نامعتبر است")
+        return value
+    
+    def validate(self, data):
+        business = self.context.get('business')
+        if not business:
+            raise serializers.ValidationError("شناسه سالن یافت نشد")
+        
+        # بررسی یکتایی شماره موبایل در همان سالن (فقط برای ایجاد جدید)
+        phone_number = data.get('phone_number')
+        if phone_number and self.instance is None:
+            # بررسی وجود مشتری با این شماره در کل سیستم
+            existing_customer = Customer.objects.filter(phone_number=phone_number).first()
+            if existing_customer:
+                # اگر مشتری وجود دارد اما به این business متصل نیست، اشکالی ندارد
+                if not existing_customer.businesses.filter(id=business.id).exists():
+                    # می‌توانیم مشتری موجود را به business متصل کنیم یا خطا بدهیم
+                    # گزینه 1: خطا بدهید
+                    raise serializers.ValidationError({
+                        'phone_number': 'این شماره تماس قبلاً ثبت شده است. اگر صاحب آن هستید، از بخش جستجو استفاده کنید.'
+                    })
+                    # گزینه 2: اتصال خودکار (اگر می‌خواهید)
+                    # existing_customer.businesses.add(business)
+                    # return data
+        
+        return data
+
+
+class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
+    staff_name = serializers.SerializerMethodField()
+    status_display = serializers.CharField(source='get_status_display', read_only=True)
+    services_names = serializers.SerializerMethodField()
+    services = serializers.PrimaryKeyRelatedField(
+        many=True,
+        queryset=Service.objects.all(),
+        required=False
+    )
+    staff = StaffSerializer(read_only=True)
+    customer_info = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = Appointment
+        fields = ['id', 'customer', 'customer_info', 'services', 'services_names',
+                  'staff', 'staff_name', 'appointment_date', 'appointment_time', 
+                  'has_deposit', 'deposit_amount', 'status', 'status_display', 
+                  'notes', 'cancellation_reason', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'created_at', 'updated_at', 'status', 'status_display']
+    
+    def get_staff_name(self, obj):
+        return f"{obj.staff.first_name} {obj.staff.last_name}" if obj.staff else None
+    
+    def get_services_names(self, obj):
+        return list(obj.services.values_list('name', flat=True))
+    
+    def get_customer_info(self, obj):
+        if obj.customer:
+            return {
+                'id': obj.customer.id,
+                'name': f"{obj.customer.first_name} {obj.customer.last_name}",
+                'phone': obj.customer.phone_number
+            }
+        return None
+    
+    def validate_customer(self, value):
+        business = self.context.get('business')
+        if not business:
+            raise serializers.ValidationError("شناسه سالن یافت نشد")
+        if value and not value.businesses.filter(id=business.id).exists():
+            raise serializers.ValidationError("این مشتری متعلق به سالن شما نیست")
+        return value
+    
+    def validate(self, data):
+        business = self.context.get('business')
+        
+        if not data.get('customer'):
+            raise serializers.ValidationError({'customer': 'انتخاب مشتری الزامی است'})
+        
+        # محاسبه مجموع زمان سرویس‌ها
+        total_duration = 0
+        if data.get('services'):
+            for service in data['services']:
+                if service.business != business:
+                    raise serializers.ValidationError({
+                        'services': f"خدمات '{service.name}' متعلق به سالن شما نیست"
+                    })
+                total_duration += service.duration_minutes
+        
+        if data.get('staff') and data['staff'].business != business:
+            raise serializers.ValidationError({'staff': 'این پرسنل متعلق به سالن شما نیست'})
+        
+        if data.get('has_deposit') and not data.get('deposit_amount'):
+            raise serializers.ValidationError({'deposit_amount': 'مبلغ بیعانه الزامی است'})
+        
+        if data.get('deposit_amount') and data['deposit_amount'] < 0:
+            raise serializers.ValidationError({'deposit_amount': 'مبلغ بیعانه نمی‌تواند منفی باشد'})
+        
+        appointment_date = data.get('appointment_date')
+        appointment_time = data.get('appointment_time')
+        
+        if appointment_date and appointment_date < timezone.now().date():
+            raise serializers.ValidationError({'appointment_date': 'تاریخ نوبت نمی‌تواند گذشته باشد'})
+        
+        if appointment_time:
+            time_str = appointment_time.strftime('%H:%M')
+            if time_str < '08:00' or time_str > '22:00':
+                raise serializers.ValidationError({'appointment_time': 'ساعت نوبت باید بین ۸:۰۰ تا ۲۲:۰۰ باشد'})
+        
+        # ✅ اعتبارسنجی تداخل نوبت‌ها (جدید)
+        if appointment_date and appointment_time and data.get('staff'):
+            start_datetime = datetime.combine(appointment_date, appointment_time)
+            end_datetime = start_datetime + timedelta(minutes=total_duration)
+            
+            overlapping = Appointment.objects.filter(
+                business=business,
+                staff=data['staff'],
+                appointment_date=appointment_date,
+                status__in=['pending', 'confirmed']
+            ).exclude(pk=self.instance.pk if self.instance else None)
+            
+            for existing in overlapping:
+                existing_start = datetime.combine(existing.appointment_date, existing.appointment_time)
+                existing_duration = existing.services.aggregate(total=Sum('duration_minutes'))['total'] or 0
+                existing_end = existing_start + timedelta(minutes=existing_duration)
+                
+                if start_datetime < existing_end and end_datetime > existing_start:
+                    staff_name = data['staff'].first_name or data['staff'].first_name
+                    raise serializers.ValidationError({
+                        'appointment_time': f'این زمان با نوبت دیگر برای پرسنل {staff_name} تداخل دارد'
+                    })
+        
+        return data
+    
+    def create(self, validated_data):
+        services = validated_data.pop('services', [])
+        appointment = Appointment.objects.create(**validated_data)
+        appointment.services.set(services)
+        return appointment
+    
+    def update(self, instance, validated_data):
+        services = validated_data.pop('services', None)
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+        instance.save()
+        if services is not None:
+            instance.services.set(services)
+        return instance
+        
+
+class CustomerBusinessSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # ← اضافه کنید
+    customer_name = serializers.SerializerMethodField()
+    business_name = serializers.CharField(source='business.name', read_only=True)
+    
+    class Meta:
+        model = CustomerBusiness
+        fields = ['id', 'customer', 'customer_name', 'business', 'business_name',
+                  'visits_in_this_business', 'spent_in_this_business', 
+                  'rating_in_this_business', 'first_visit_date', 'last_visit_date']
+        read_only_fields = ['id', 'first_visit_date', 'last_visit_date']
+    
+    def get_customer_name(self, obj):
+        return f"{obj.customer.first_name} {obj.customer.last_name}"
+
+
+class ServiceRatingSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
+    appointment_id = serializers.IntegerField(source='appointment.id', read_only=True)
+    customer_name = serializers.SerializerMethodField()
+    services_names = serializers.SerializerMethodField()
+    business_name = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = ServiceRating
+        fields = ['id', 'appointment_id', 'customer', 'customer_name', 'services_names', 
+                  'business_name', 'rating', 'comment', 'created_at']
+        read_only_fields = ['id', 'created_at']
+    
+    def get_customer_name(self, obj):
+        return f"{obj.customer.first_name} {obj.customer.last_name}"
+    
+    def get_services_names(self, obj):
+        return list(obj.appointment.services.values_list('name', flat=True))
+    
+    def get_business_name(self, obj):
+        return obj.appointment.business.name if obj.appointment.business else None

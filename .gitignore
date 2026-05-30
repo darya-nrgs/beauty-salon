@@ -1,0 +1,31 @@
+# Compiled python files (فایل‌های کامپایل شده پایتون)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment (محیط مجازی)
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables (متغیرهای محیطی - حاوی اطلاعات حساس)
+.env
+.env.*
+!.env.example
+
+# Django specific (اختصاصی جنگو)
+*.log
+db.sqlite3
+/staticfiles/
+/media/
+
+# IDE settings (تنظیمات اختصاصی ویرایشگر)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files (فایل‌های سیستمی)
+.DS_Store
+Thumbs.db
