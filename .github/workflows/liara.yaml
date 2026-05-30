@@ -9,7 +9,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      # این خط را حتما نگه دارید تا از اخطار Node.js 20 جلوگیری کند
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
@@ -19,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22' # استفاده از نسخه جدیدتر Node.js
+          node-version: '22'
 
       - name: Install Liara CLI
         run: npm install -g @liara/cli
@@ -27,5 +26,4 @@ jobs:
       - name: Deploy to Liara
         env:
           LIARA_TOKEN: ${{ secrets.LIARA_API_TOKEN }}
-        # حذف فلگ اشتباه --max-polling-time و اضافه کردن --no-app-logs برای کاهش لاگ‌ها
-        run: liara deploy --app accounting-beauty-salon --api-token "$LIARA_TOKEN" --debug --no-app-logs
+        run: liara deploy --app accounting-beauty-salon --api-token "$LIARA_TOKEN" --debug
