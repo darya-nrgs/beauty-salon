@@ -24,3 +24,4 @@ gunicorn==22.0.0
 uvicorn==0.30.1
 smsir-python==1.0.8
 drf-dynamic-fields==0.4.0    
+django-celery-beat==2.8.0
