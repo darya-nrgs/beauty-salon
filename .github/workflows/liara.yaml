@@ -8,6 +8,9 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      # این خط به گیت‌هاب می‌گوید که از Node.js 24 برای اجرای اکشن‌ها استفاده کند
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
       - name: Checkout code
@@ -16,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22' # استفاده از نسخه‌ی جدیدتر و پایدار Node.js
 
       - name: Install Liara CLI
         run: npm install -g @liara/cli
@@ -24,4 +27,5 @@ jobs:
       - name: Deploy to Liara
         env:
           LIARA_TOKEN: ${{ secrets.LIARA_API_TOKEN }}
-        run: liara deploy --app accounting-beauty-salon --api-token "$LIARA_TOKEN" --debug
+        # اضافه کردن --max-polling-time برای افزایش زمان مجاز منتظر ماندن برای پاسخ
+        run: liara deploy --app accounting-beauty-salon --api-token "$LIARA_TOKEN" --debug --max-polling-time 300000
