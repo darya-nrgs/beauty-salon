@@ -7,9 +7,9 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04 # تغییر از ubuntu-latest به ubuntu-22.04
     env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true # این خط را همچنان نگه دارید
 
     steps:
       - name: Checkout code
@@ -26,4 +26,5 @@ jobs:
       - name: Deploy to Liara
         env:
           LIARA_TOKEN: ${{ secrets.LIARA_API_TOKEN }}
-        run: liara deploy --app accounting-beauty-salon --api-token "$LIARA_TOKEN" --debug
+        # حذف فلگ --debug برای کاهش لاگ‌ها (اختیاری، اما گاهی کمک می‌کند)
+        run: liara deploy --app accounting-beauty-salon --api-token "$LIARA_TOKEN"
