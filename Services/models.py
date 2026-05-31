@@ -1,10 +1,9 @@
 from django.db import models
 from Salons.models import Business
-from datetime import timedelta
-from django.utils import timezone
 from core.mixins import CreatedByModel, TimeStampedModel, SoftDeleteModel
 from django.core.exceptions import ValidationError
-
+from django.utils import timezone
+from datetime import datetime, timedelta, time
 
 class ServiceCategory(CreatedByModel, SoftDeleteModel, models.Model):
     business = models.ForeignKey(Business, on_delete=models.CASCADE, related_name='categories')
@@ -142,19 +141,18 @@ class CustomerServiceReminder(CreatedByModel, models.Model):
         if days_from_now:
             self.next_reminder_date = timezone.now() + timedelta(days=days_from_now)
         else:
-            # ✅ مستقیم از فیلدهای خود Service استفاده کن
             if self.service.is_periodic and self.service.reminder_days:
-                self.next_reminder_date = timezone.now() + timedelta(days=self.service.reminder_days)
-            else:
-                # اگر سرویس دوره‌ای نیست، نیازی به یادآوری بعدی نیست
-                self.status = 'completed'
-                self.save()
-                return False
-        
+                # ✅ تنظیم ساعت به 9 صبح
+                new_date = timezone.now() + timedelta(days=self.service.reminder_days)
+                self.next_reminder_date = datetime.combine(
+                    new_date.date(),
+                    time(9, 0, 0)
+                )
+                self.next_reminder_date = timezone.make_aware(self.next_reminder_date)
+            
         self.status = 'pending'
         self.reminder_sent = False
         self.save()
-        return True
     
     @classmethod
     def create_from_appointment(cls, appointment):

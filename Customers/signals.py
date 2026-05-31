@@ -1,13 +1,12 @@
 # Customers/signals.py
 from django.db.models.signals import pre_save, post_save
 from django.dispatch import receiver
-from datetime import timedelta
-
+from django.utils import timezone
+from datetime import datetime, timedelta, time
 from .models import Appointment
 from Salons.models import Business
 from Services.models import Service, ServiceCategory, CustomerServiceReminder
-
-
+from Customers.models import Customer, Appointment
 # ============================================
 # داده‌های سرویس‌های دوره‌ای
 # ============================================
@@ -137,20 +136,67 @@ def update_customer_stats_post_save(sender, instance, created, **kwargs):
 # ============================================
 @receiver(post_save, sender=Appointment)
 def create_service_reminder_on_completion(sender, instance, created, **kwargs):
-    """
-    زمانی که نوبتی با وضعیت 'completed' ذخیره می‌شود،
-    برای هر سرویس دوره‌ای، یک یادآوری ایجاد کن
-    """
     if instance.status == 'completed' and instance.customer:
         for service in instance.services.all():
-            # بررسی آیا این سرویس دوره‌ای است
             if service.is_periodic and service.reminder_days:
-                # ایجاد یادآوری جدید
+                # ✅ تنظیم service_date با ساعت واقعی نوبت
+                service_datetime = datetime.combine(
+                    instance.appointment_date,
+                    instance.appointment_time
+                )
+                service_datetime = timezone.make_aware(service_datetime)
+                
+                # ✅ تنظیم next_reminder_date به 9 صبح
+                reminder_date = instance.appointment_date + timedelta(days=service.reminder_days)
+                reminder_datetime = datetime.combine(reminder_date, time(9, 0, 0))
+                reminder_datetime = timezone.make_aware(reminder_datetime)
+                
                 CustomerServiceReminder.objects.create(
                     customer=instance.customer,
                     appointment=instance,
                     service=service,
-                    service_date=instance.appointment_date,
-                    next_reminder_date=instance.appointment_date + timedelta(days=service.reminder_days),
+                    service_date=service_datetime,  # ✅ با ساعت واقعی
+                    next_reminder_date=reminder_datetime,
                     status='pending'
                 )
+                
+
+@receiver(post_save, sender=Appointment)
+def create_or_update_business_report(sender, instance, **kwargs):
+    """بعد از هر تغییر در نوبت، گزارش کسب‌وکار را به‌روزرسانی کن"""
+    if instance.status == 'completed' or instance.status == 'cancelled':
+        from Subscriptions.models import BusinessReport
+        
+        report_date = instance.appointment_date
+        business = instance.business
+        
+        # پیدا کردن یا ایجاد گزارش برای آن روز
+        report, created = BusinessReport.objects.get_or_create(
+            business=business,
+            report_date=report_date
+        )
+        
+        # محاسبه آمار آن روز
+        appointments = Appointment.objects.filter(
+            business=business,
+            appointment_date=report_date
+        )
+        
+        report.new_customers_count = Customer.objects.filter(
+            businesses=business,
+            created_at__date=report_date
+        ).count()
+        
+        report.total_customers = Customer.objects.filter(
+            businesses=business,
+            created_at__date__lte=report_date
+        ).count()
+        
+        completed = appointments.filter(status='completed')
+        report.total_revenue = sum(app.total_price for app in completed)
+        
+        report.cancelled_appointments = appointments.filter(status='cancelled').count()
+        report.total_appointments = appointments.count()
+        report.pending_appointments = appointments.filter(status='pending').count()
+        
+        report.save()

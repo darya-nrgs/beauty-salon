@@ -24,11 +24,16 @@ def send_due_reminders():
     """ارسال یادآوری‌های سررسید شده"""
     now = timezone.now()
     
+    # ✅ اضافه کردن debug برای بررسی
+    print(f"⏰ زمان فعلی: {now}")
+    
     reminders = CustomerServiceReminder.objects.filter(
         next_reminder_date__lte=now,
         reminder_sent=False,
         status='pending'
     ).select_related('customer', 'service', 'service__business')
+    
+    print(f"📋 تعداد یادآوری‌های یافت شده: {reminders.count()}")
     
     sms_service = SmsVoiceService()
     results = []
@@ -40,7 +45,7 @@ def send_due_reminders():
                 customer_name=customer_name,
                 service_name=reminder.service.name,
                 business_name=reminder.service.business.name,
-                reminder_date=reminder.next_reminder_date.strftime('%Y/%m/%d')
+                reminder_date=reminder.next_reminder_date.strftime('%Y/%m/%d %H:%M')
             )
             
             result = sms_service.send_sms(reminder.customer.phone_number, message)

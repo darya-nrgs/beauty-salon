@@ -2,7 +2,7 @@
 from django.contrib import admin
 from django.contrib.admin import SimpleListFilter
 from django.contrib import messages
-from .models import ServiceCategory, Service
+from .models import ServiceCategory, Service ,CustomerServiceReminder
 from Salons.models import Business
 
 
@@ -151,3 +151,11 @@ class ServiceAdmin(admin.ModelAdmin):
                 messages.error(request, f'سرویس "{obj.name}" قبلاً در این دسته‌بندی ثبت شده است!')
                 return
         super().save_model(request, obj, form, change)
+        
+@admin.register(CustomerServiceReminder)
+class CustomerServiceReminderAdmin(admin.ModelAdmin):
+    list_display = ['id', 'customer', 'service', 'next_reminder_date', 'reminder_sent', 'status']
+    list_filter = ['reminder_sent', 'status', 'service']
+    search_fields = ['customer__first_name', 'customer__last_name', 'customer__phone_number']
+    # ✅ حذف readonly_fields چون این فیلدها در مدل وجود ندارند
+    raw_id_fields = ['customer', 'appointment', 'service']
