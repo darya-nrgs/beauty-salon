@@ -47,6 +47,19 @@ class StaffSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         if not value.startswith('09') or len(value) != 11 or not value.isdigit():
             raise serializers.ValidationError("شماره موبایل نامعتبر است")
         return value
+    
+    def validate_services(self, services):
+        business = self.context.get('business')
+        if not business:
+            raise serializers.ValidationError("شناسه سالن یافت نشد")
+        
+        if not services:
+            return services  # خالی بودن اشکالی ندارد
+        
+        for service in services:
+            if service.business != business:
+                raise serializers.ValidationError(f"خدمات '{service.name}' متعلق به سالن شما نیست")
+        return services
 
 
 class StaffLeaveSerializer(DynamicFieldsMixin, serializers.ModelSerializer):

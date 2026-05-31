@@ -34,7 +34,7 @@ class BusinessFilterForStaff(SimpleListFilter):
 
 
 class StaffForm(forms.ModelForm):
-    """فرم سفارشی برای پرسنل با فیلتر پویا بر اساس سالن انتخاب شده"""
+    """فرم سفارشی برای پرسنل با نمایش سرویس‌ها بر اساس سالن"""
     
     class Meta:
         model = Staff
@@ -43,17 +43,58 @@ class StaffForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         
-        # دریافت سالن انتخاب شده از داده‌های فرم یا از initial
-        business_id = self.data.get('business') or self.initial.get('business')
+        # دریافت business از منابع مختلف
+        business_id = None
         
+        # 1. از instance موجود (برای ویرایش)
+        if self.instance and self.instance.pk and self.instance.business_id:
+            business_id = self.instance.business_id
+        
+        # 2. از داده‌های POST (برای ایجاد)
+        elif self.data.get('business'):
+            business_id = self.data.get('business')
+        
+        # 3. از initial (برای ایجاد اولیه)
+        elif self.initial.get('business'):
+            business_id = self.initial.get('business')
+        
+        # 4. از request (برای کاربرانی که فقط یک سالن دارند)
+        elif hasattr(self, '_request') and self._request:
+            user = self._request.user
+            if hasattr(user, 'staff_profile'):
+                business_id = user.staff_profile.business_id
+            elif user.businesses.exists():
+                business_id = user.businesses.first().id
+        
+        # تنظیم queryset سرویس‌ها
         if business_id:
-            # فقط سرویس‌های این سالن
-            self.fields['services'].queryset = Service.objects.filter(business_id=business_id)
+            self.fields['services'].queryset = Service.objects.filter(business_id=business_id, is_active=True)
+            self.fields['services'].help_text = "سرویس‌هایی که این پرسنل ارائه می‌دهد"
         else:
-            # اگر سالنی انتخاب نشده، لیست خالی نمایش بده
+            # نمایش همه سرویس‌ها (اختیاری) یا پیام راهنما
             self.fields['services'].queryset = Service.objects.none()
-
-
+            self.fields['services'].help_text = "ابتدا سالن را انتخاب کنید، سپس سرویس‌ها نمایش داده می‌شوند"
+    
+    def _get_request(self):
+        return getattr(self, '_request', None)
+    
+    def set_request(self, request):
+        self._request = request
+        
+    def clean_services(self):
+        services = self.cleaned_data.get('services')
+        business = self.cleaned_data.get('business')
+        
+        # اگر business انتخاب نشده، فعلاً اعتبارسنجی نکن
+        if not business:
+            return services
+        
+        for service in services:
+            if service.business != business:
+                raise forms.ValidationError(f"خدمات '{service.name}' متعلق به سالن '{business.name}' نیست")
+        
+        return services
+    
 @admin.register(Staff)
 class StaffAdmin(admin.ModelAdmin):
     form = StaffForm
@@ -116,6 +157,11 @@ class StaffAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
 
 
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        form._request = request
+        return form
+    
 @admin.register(StaffLeave)
 class StaffLeaveAdmin(admin.ModelAdmin):
     list_display = ['staff', 'leave_type', 'start_date', 'end_date', 'status']
