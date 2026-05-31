@@ -77,3 +77,28 @@ class BusinessHours(SoftDeleteModel, TimeStampedModel,models.Model):
     
     def __str__(self):
         return f"{self.business.name} - {self.get_day_display()}"
+    
+    @classmethod
+    def is_business_open_on_date(cls, business, date):
+        """بررسی می‌کند سالن در تاریخ مشخص شده باز است یا خیر"""
+        day_of_week = date.weekday()  # 0=شنبه, 6=جمعه
+        
+        try:
+            hours = cls.objects.get(business=business, day=day_of_week)
+            return hours.is_open
+        except cls.DoesNotExist:
+            return False
+    
+    @classmethod
+    def is_time_in_business_hours(cls, business, date, time):
+        """بررسی می‌کند ساعت مشخص شده در ساعات کاری سالن است"""
+        day_of_week = date.weekday()
+        
+        try:
+            hours = cls.objects.get(business=business, day=day_of_week)
+            if not hours.is_open:
+                return False
+            return hours.opening_time <= time <= hours.closing_time
+        except cls.DoesNotExist:
+            return False
+

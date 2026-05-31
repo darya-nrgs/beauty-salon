@@ -3,7 +3,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-
+from Subscriptions.admin import report_admin
 
  # اطلاعات پایه مستندات
 
@@ -17,6 +17,7 @@ urlpatterns = [
     path('api/services/', include('Services.urls')),
     path('api/staff/', include('Staff.urls')),
     path('api/subscriptions/', include('Subscriptions.urls')),
+    path('admin/reports/', report_admin.urls),
     
     ]
 

@@ -123,16 +123,48 @@ class AppointmentForm(forms.ModelForm):
             self.fields['customer'].queryset = Customer.objects.none()
             self.fields['staff'].queryset = Staff.objects.none()
             self.fields['services'].queryset = Service.objects.none()
-    
+
     def clean(self):
         cleaned_data = super().clean()
+        appointment_date = cleaned_data.get('appointment_date')
+        appointment_time = cleaned_data.get('appointment_time')
+        business = cleaned_data.get('business')
+        staff = cleaned_data.get('staff')
         services = cleaned_data.get('services')
-        
         if not services or services.count() == 0:
             raise ValidationError({'services': 'حداقل یک سرویس باید انتخاب شود'})
+        # اعتبارسنجی باز بودن سالن
+        if business and appointment_date:
+            from Salons.models import BusinessHours
+            if not BusinessHours.is_business_open_on_date(business, appointment_date):
+                raise ValidationError({
+                    'appointment_date': f'سالن در تاریخ {appointment_date} تعطیل است'
+                })
+        
+        # اعتبارسنجی ساعت کاری سالن
+        if business and appointment_date and appointment_time:
+            from Salons.models import BusinessHours
+            if not BusinessHours.is_time_in_business_hours(business, appointment_date, appointment_time):
+                day_of_week = appointment_date.weekday()
+                try:
+                    hours = BusinessHours.objects.get(business=business, day=day_of_week)
+                    raise ValidationError({
+                        'appointment_time': f'ساعت کاری سالن از {hours.opening_time} تا {hours.closing_time} است'
+                    })
+                except BusinessHours.DoesNotExist:
+                    raise ValidationError({
+                        'appointment_time': 'ساعت کاری سالن برای این روز مشخص نشده است'
+                    })
+        
+        # اعتبارسنجی روز کاری پرسنل
+        if staff and appointment_date:
+            from Staff.models import StaffWorkingDay
+            if not StaffWorkingDay.is_staff_working_on_date(staff, appointment_date):
+                raise ValidationError({
+                    'staff': f'پرسنل {staff.first_name} {staff.last_name} در این روز کار نمی‌کند'
+                })
         
         return cleaned_data
-
 
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):

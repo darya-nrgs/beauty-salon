@@ -43,6 +43,29 @@ class StaffWorkingDay(models.Model):
     def __str__(self):
         return f"{self.staff} - {self.get_day_display()}: {self.start_time} تا {self.end_time}"
     
+    @classmethod
+    def is_staff_working_on_date(cls, staff, date):
+        """بررسی می‌کند پرسنل در تاریخ مشخص شده کار می‌کند یا خیر"""
+        day_of_week = date.weekday()
+        
+        try:
+            working_day = cls.objects.get(staff=staff, day=day_of_week)
+            return working_day.start_time is not None  # اگر ساعت شروع داشته باشد یعنی کار می‌کند
+        except cls.DoesNotExist:
+            return False
+    
+    @classmethod
+    def is_time_in_staff_working_hours(cls, staff, date, time):
+        """بررسی می‌کند ساعت مشخص شده در ساعات کاری پرسنل است"""
+        day_of_week = date.weekday()
+        
+        try:
+            working_day = cls.objects.get(staff=staff, day=day_of_week)
+            if not working_day.start_time:
+                return False
+            return working_day.start_time <= time <= working_day.end_time
+        except cls.DoesNotExist:
+            return False
     
 class StaffLeave(TimeStampedModel,models.Model):
     LEAVE_TYPE_CHOICES = [('hourly', 'ساعتی'), ('daily', 'روزانه')]

@@ -8,7 +8,6 @@ from Services.models import Service
 from datetime import datetime, timedelta  # ✅ اضافه کن
 from django.db.models import Sum  # ✅ اضافه کن
 
-
 class CustomerSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # ← اضافه کنید
     full_name = serializers.SerializerMethodField()
     businesses_info = serializers.SerializerMethodField()
@@ -158,7 +157,65 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
                     raise serializers.ValidationError({
                         'appointment_time': f'این زمان با نوبت دیگر برای پرسنل {staff_name} تداخل دارد'
                     })
+        appointment_date = data.get('appointment_date')
+        appointment_time = data.get('appointment_time')
+        staff = data.get('staff')
         
+        # ============================================
+        # ✅ اعتبارسنجی باز بودن سالن در آن روز و ساعت
+        # ============================================
+        if business and appointment_date and appointment_time:
+            from Salons.models import BusinessHours
+            
+            # بررسی باز بودن سالن در آن روز
+            if not BusinessHours.is_business_open_on_date(business, appointment_date):
+                raise serializers.ValidationError({
+                    'appointment_date': f'سالن در تاریخ {appointment_date} تعطیل است'
+                })
+            
+            # بررسی ساعات کاری سالن
+            if not BusinessHours.is_time_in_business_hours(business, appointment_date, appointment_time):
+                # دریافت ساعات کاری برای نمایش در خطا
+                day_of_week = appointment_date.weekday()
+                try:
+                    hours = BusinessHours.objects.get(business=business, day=day_of_week)
+                    open_time = hours.opening_time.strftime('%H:%M')
+                    close_time = hours.closing_time.strftime('%H:%M')
+                    raise serializers.ValidationError({
+                        'appointment_time': f'ساعت کاری سالن از {open_time} تا {close_time} است'
+                    })
+                except BusinessHours.DoesNotExist:
+                    raise serializers.ValidationError({
+                        'appointment_time': 'ساعت کاری سالن برای این روز مشخص نشده است'
+                    })
+        
+        # ============================================
+        # ✅ اعتبارسنجی روزهای کاری پرسنل
+        # ============================================
+        if staff and appointment_date and appointment_time:
+            from Staff.models import StaffWorkingDay
+            
+            # بررسی اینکه پرسنل در آن روز کار می‌کند
+            if not StaffWorkingDay.is_staff_working_on_date(staff, appointment_date):
+                raise serializers.ValidationError({
+                    'staff': f'پرسنل {staff.first_name} {staff.last_name} در روز {appointment_date} کار نمی‌کند'
+                })
+            
+            # بررسی ساعت کاری پرسنل
+            if not StaffWorkingDay.is_time_in_staff_working_hours(staff, appointment_date, appointment_time):
+                day_of_week = appointment_date.weekday()
+                try:
+                    working_day = StaffWorkingDay.objects.get(staff=staff, day=day_of_week)
+                    start_time = working_day.start_time.strftime('%H:%M')
+                    end_time = working_day.end_time.strftime('%H:%M')
+                    raise serializers.ValidationError({
+                        'appointment_time': f'ساعت کاری پرسنل {staff.first_name} {staff.last_name} از {start_time} تا {end_time} است'
+                    })
+                except StaffWorkingDay.DoesNotExist:
+                    raise serializers.ValidationError({
+                        'staff': f'ساعت کاری پرسنل {staff.first_name} {staff.last_name} برای این روز مشخص نشده است'
+                    })
+            
         return data
     
     def create(self, validated_data):
