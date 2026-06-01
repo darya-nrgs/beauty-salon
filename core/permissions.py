@@ -3,6 +3,7 @@ from rest_framework import permissions
 from django.utils import timezone
 from django.utils import timezone
 from Users.models import TemporaryToken, User
+from Salons.models import Business
 import logging
 
 logger = logging.getLogger(__name__)
@@ -71,10 +72,7 @@ class HasActiveSubscription(permissions.BasePermission):
         if request.user.is_superuser:
             return True
         
-        if not check_subscription_status(request.user):
-            return False
-        
-        return True
+        return check_subscription_status(request.user)
 
 
 class CanCreateBusiness(permissions.BasePermission):
@@ -164,20 +162,16 @@ class IsNotAuthenticated(permissions.BasePermission):
 # ─────────────────────────────────────────────────────────────
 
 class IsBusinessOwner(permissions.BasePermission):
-    """
-    فقط مالک کسب‌وکار دسترسی دارد
-    """
-    message = 'شما مالک این کسب‌وکار نیستید.'
-
+    """فقط مالک کسب‌وکار - برای آبجکت‌هایی که فیلد business دارند"""
+    
+    def has_permission(self, request, view):
+        return request.user and request.user.is_authenticated and request.user.user_type == 'owner'
+    
     def has_object_permission(self, request, view, obj):
-        # اگر خود obj کسب‌وکار است
-        if hasattr(obj, 'owner'):
-            return obj.owner == request.user
-        
-        # اگر آبجکت کسب‌وکار دارد
         if hasattr(obj, 'business'):
             return obj.business.owner == request.user
-        
+        if hasattr(obj, 'owner'):
+            return obj.owner == request.user
         return False
 
 
@@ -193,20 +187,40 @@ class CanApproveBusiness(permissions.BasePermission):
 # 👥 دسترسی پرسنل
 # ─────────────────────────────────────────────────────────────
 class IsStaffUser(permissions.BasePermission):
-    """
-    فقط پرسنل دسترسی دارد (برای view های خاص پرسنل)
-    """
+    """فقط پرسنل دسترسی دارد"""
+    
     def has_permission(self, request, view):
         if not request.user or not request.user.is_authenticated:
             return False
-        
         return hasattr(request.user, 'staff_profile') and request.user.staff_profile.is_active
-
+    
+    def has_object_permission(self, request, view, obj):
+        # پرسنل فقط به آبجکت‌های مربوط به کسب‌وکار خودش دسترسی دارد
+        if not request.user or not request.user.is_authenticated:
+            return False
+        
+        if not hasattr(request.user, 'staff_profile'):
+            return False
+        
+        user_business = request.user.staff_profile.business
+        
+        # اگر آبجکت دارای فیلد business است
+        if hasattr(obj, 'business'):
+            return obj.business == user_business
+        
+        # اگر آبجکت دارای فیلد owner است و آن owner همان کسب‌وکار پرسنل است
+        if hasattr(obj, 'owner') and hasattr(obj.owner, 'businesses'):
+            return user_business in obj.owner.businesses.all()
+        
+        # اگر آبجکت یک Business است
+        if isinstance(obj, Business):
+            return obj == user_business
+        
+        return False
 
 class IsOwnerOrStaff(permissions.BasePermission):
-    """
-    مالک یا پرسنل دسترسی دارند - نهایی
-    """
+    """مالک یا پرسنل دسترسی دارند"""
+    
     def has_permission(self, request, view):
         if not request.user or not request.user.is_authenticated:
             return False
@@ -214,11 +228,9 @@ class IsOwnerOrStaff(permissions.BasePermission):
         if request.user.is_superuser:
             return True
         
-        # مالک
         if request.user.user_type == 'owner':
             return True
         
-        # پرسنل فعال
         if hasattr(request.user, 'staff_profile'):
             return request.user.staff_profile.is_active
         
@@ -228,18 +240,23 @@ class IsOwnerOrStaff(permissions.BasePermission):
         if request.user.is_superuser:
             return True
         
-        if hasattr(obj, 'business'):
-            # بررسی مالکیت business
-            if obj.business.owner == request.user:
-                return True
-            # بررسی اینکه پرسنل متعلق به همین business باشد
-            if hasattr(request.user, 'staff_profile'):
-                return obj.business == request.user.staff_profile.business
+        # دسترسی مالک
+        if request.user.user_type == 'owner':
+            if hasattr(obj, 'owner'):
+                return obj.owner == request.user
+            if hasattr(obj, 'business') and hasattr(obj.business, 'owner'):
+                return obj.business.owner == request.user
         
-        if hasattr(obj, 'owner'):
-            return obj.owner == request.user
+        # دسترسی پرسنل
+        if hasattr(request.user, 'staff_profile'):
+            user_business = request.user.staff_profile.business
+            
+            if hasattr(obj, 'business'):
+                return obj.business == user_business
+            if hasattr(obj, 'staff') and hasattr(obj.staff, 'business'):
+                return obj.staff.business == user_business
         
-        return True
+        return False
     
     
 class IsActiveStaffOrOwner(permissions.BasePermission):
@@ -262,11 +279,30 @@ class IsActiveStaffOrOwner(permissions.BasePermission):
         # اگر ندارد → مالک یا اپراتور
         return request.user.user_type in ['owner', 'operator']
 
-
+    def has_object_permission(self, request, view, obj):
+        if request.user.is_superuser:
+            return True
+        
+        # دسترسی مالک
+        if request.user.user_type in ['owner', 'operator']:
+            if hasattr(obj, 'owner'):
+                return obj.owner == request.user
+            if hasattr(obj, 'business') and hasattr(obj.business, 'owner'):
+                return obj.business.owner == request.user
+        
+        # دسترسی پرسنل فعال
+        if hasattr(request.user, 'staff_profile') and request.user.staff_profile.is_active:
+            user_business = request.user.staff_profile.business
+            
+            if hasattr(obj, 'business'):
+                return obj.business == user_business
+            if hasattr(obj, 'staff') and hasattr(obj.staff, 'business'):
+                return obj.staff.business == user_business
+        
+        return False
 class CanManageStaff(permissions.BasePermission):
-    """
-    فقط مالک می‌تواند پرسنل را مدیریت کند
-    """
+    """فقط مالک می‌تواند پرسنل را مدیریت کند"""
+    
     def has_permission(self, request, view):
         if not request.user or not request.user.is_authenticated:
             return False
@@ -275,7 +311,18 @@ class CanManageStaff(permissions.BasePermission):
             return True
         
         return request.user.user_type == 'owner'
-
+    
+    def has_object_permission(self, request, view, obj):
+        if request.user.is_superuser:
+            return True
+        
+        # بررسی اینکه پرسنل متعلق به کسب‌وکار مالک باشد
+        if hasattr(obj, 'business'):
+            return obj.business.owner == request.user
+        if hasattr(obj, 'staff') and hasattr(obj.staff, 'business'):
+            return obj.staff.business.owner == request.user
+        
+        return False
 
 class CanAssignStaffToService(permissions.BasePermission):
     """
@@ -338,18 +385,19 @@ class CanPurchaseSubscription(permissions.BasePermission):
     message = 'ابتدا کسب‌وکار شما باید توسط اپراتور تأیید شود.'
 
     def has_permission(self, request, view):
-        if not request.user or not request.user.is_authenticated:
+        user = request.user
+        if not user or not user.is_authenticated:
             return False
         
-        business = request.user.businesses.filter(is_approved=True).first()
-        if not business:
+        # بررسی وجود کسب‌وکار تأیید شده
+        if not user.businesses.filter(is_approved=True).exists():
             return False
         
-        # اگر اشتراک فعال دارد و هنوز منقضی نشده → اجازه خرید نده
-        if request.user.has_active_subscription:
-            if request.user.subscription_expires_at and request.user.subscription_expires_at > timezone.now():
-                return False
-            # اگر منقضی شده → اجازه تمدید بده
+        # اگر اشتراک فعال دارد → خرید ممنوع
+        if user.subscription_expires_at and user.subscription_expires_at > timezone.now():
+            return False
+        
+        # اجازه خرید (بدون اشتراک یا منقضی شده)
         return True
 
 
@@ -367,34 +415,6 @@ class CanSendSMS(permissions.BasePermission):
         if hasattr(request.user, 'staff_profile'):
             return request.user.staff_profile.is_active
         return False
-
-
-class CanManageWorkLog(permissions.BasePermission):
-    """
-    فقط پرسنل یا مالک می‌توانند ساعت کاری ثبت کنند
-    """
-    def has_permission(self, request, view):
-        if not request.user or not request.user.is_authenticated:
-            return False
-        if request.user.is_superuser:
-            return True
-        if request.user.user_type == 'owner':
-            return True
-        if hasattr(request.user, 'staff_profile'):
-            return request.user.staff_profile.is_active
-        return False
-
-
-class CanManageLeave(permissions.BasePermission):
-    """
-    فقط پرسنل یا مالک می‌توانند مرخصی ثبت کنند
-    """
-    def has_permission(self, request, view):
-        return CanManageWorkLog.has_permission(self, request, view)  # همان منطق
-
-# ─────────────────────────────────────────────────────────────
-# 🎫 دسترسی تیکت
-# ─────────────────────────────────────────────────────────────
 
 class IsTicketOwner(permissions.BasePermission):
     """
@@ -456,9 +476,8 @@ class OwnerSubscriptionPermission(permissions.BasePermission):
 
 
 class OwnerOrActiveStaffPermission(permissions.BasePermission):
-    """
-    ترکیب: مالک یا پرسنل فعال + اشتراک فعال
-    """
+    """مالک یا پرسنل فعال + اشتراک فعال"""
+    
     def has_permission(self, request, view):
         if not request.user or not request.user.is_authenticated:
             return False
@@ -470,12 +489,11 @@ class OwnerOrActiveStaffPermission(permissions.BasePermission):
         if request.user.user_type == 'owner':
             if not request.user.has_active_subscription:
                 return False
-            if request.user.subscription_expires_at:
-                if request.user.subscription_expires_at < timezone.now():
-                    return False
+            if request.user.subscription_expires_at and request.user.subscription_expires_at < timezone.now():
+                return False
             return True
         
-        # پرسنل فعال (مالک هم باید اشتراک فعال داشته باشد)
+        # پرسنل فعال با اشتراک فعال سالن
         if hasattr(request.user, 'staff_profile'):
             staff = request.user.staff_profile
             if not staff.is_active:
@@ -485,20 +503,42 @@ class OwnerOrActiveStaffPermission(permissions.BasePermission):
             return True
         
         return False
-
+    
+    def has_object_permission(self, request, view, obj):
+        if request.user.is_superuser:
+            return True
+        
+        # دسترسی مالک
+        if request.user.user_type == 'owner':
+            if hasattr(obj, 'owner'):
+                return obj.owner == request.user
+            if hasattr(obj, 'business') and hasattr(obj.business, 'owner'):
+                return obj.business.owner == request.user
+        
+        # دسترسی پرسنل
+        if hasattr(request.user, 'staff_profile'):
+            user_business = request.user.staff_profile.business
+            
+            if hasattr(obj, 'business'):
+                return obj.business == user_business
+            if hasattr(obj, 'staff') and hasattr(obj.staff, 'business'):
+                return obj.staff.business == user_business
+        
+        return False
 
 # ─────────────────────────────────────────────────────────────
 # 🔧 Helper Functions
 # ─────────────────────────────────────────────────────────────
 def check_subscription_status(user):
-    """کمکی: بررسی وضعیت اشتراک"""
+    """کمکی: بررسی وضعیت اشتراک - فقط به expires_at تکیه کن"""
     if not user:
         return False
-    if not user.has_active_subscription:
+    
+    # ✅ فقط به subscription_expires_at تکیه کن، نه فیلد ذخیره شده
+    if not user.subscription_expires_at:
         return False
-    if user.subscription_expires_at and user.subscription_expires_at < timezone.now():
-        return False
-    return True
+    
+    return user.subscription_expires_at > timezone.now()
 
 def check_business_ownership(user, business):
     if not user or not business:
@@ -509,3 +549,45 @@ def get_user_business(user):
     if not user:
         return None
     return user.businesses.filter(is_approved=True).first()
+
+
+class CanManageStaffSchedule(permissions.BasePermission):
+    """
+    فقط پرسنل یا مالک می‌توانند ساعت کاری و مرخصی ثبت کنند
+    """
+    def has_permission(self, request, view):
+        if not request.user or not request.user.is_authenticated:
+            return False
+        
+        if request.user.is_superuser:
+            return True
+        
+        # مالک
+        if request.user.user_type == 'owner':
+            return True
+        
+        # پرسنل فعال
+        if hasattr(request.user, 'staff_profile'):
+            return request.user.staff_profile.is_active
+        
+        return False
+    
+    def has_object_permission(self, request, view, obj):
+        if request.user.is_superuser:
+            return True
+        
+        # دسترسی مالک به آبجکت‌های کسب‌وکار خودش
+        if request.user.user_type == 'owner':
+            if hasattr(obj, 'staff') and hasattr(obj.staff, 'business'):
+                return obj.staff.business.owner == request.user
+            if hasattr(obj, 'business'):
+                return obj.business.owner == request.user
+        
+        # دسترسی پرسنل به رکوردهای خودش
+        if hasattr(request.user, 'staff_profile'):
+            if hasattr(obj, 'staff'):
+                return obj.staff == request.user.staff_profile
+            if hasattr(obj, 'staff_id'):
+                return obj.staff_id == request.user.staff_profile.id
+        
+        return False

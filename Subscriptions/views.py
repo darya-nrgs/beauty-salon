@@ -90,9 +90,12 @@ class SubscriptionViewSet(BaseBusinessFilteredViewSet, BaseBusinessViewMixin):
             transaction_id=f"TXN_{random.randint(100000, 999999)}_{int(timezone.now().timestamp())}"
         )
         
-        user.has_active_subscription = True
+        # ❌ حذف این خط - دیگر نیاز نیست
+        # user.has_active_subscription = True
+        
+        # ✅ فقط expires_at را به‌روزرسانی کن
         user.subscription_expires_at = subscription.end_date
-        user.save(update_fields=['has_active_subscription', 'subscription_expires_at'])
+        user.save(update_fields=['subscription_expires_at'])  # only update expires_at
         
         return Response({
             'message': f'اشتراک با موفقیت {action_name} شد',
@@ -100,7 +103,7 @@ class SubscriptionViewSet(BaseBusinessFilteredViewSet, BaseBusinessViewMixin):
             'expires_at': subscription.end_date,
             'days_left': (subscription.end_date - timezone.now()).days
         })
-    
+        
     @action(detail=False, methods=['post'])
     def purchase(self, request):
         return self._handle_subscription(request, 'خریداری')

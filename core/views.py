@@ -14,22 +14,44 @@ from rest_framework import serializers
 from django.core.exceptions import ValidationError
 logger = logging.getLogger(__name__)
 
-
-# ============================================
-# میکسین‌های کاربردی
-# ============================================
-
 class CachePageMixin:
-    """میکسین برای کش کردن پاسخ ViewSet"""
+    """
+    میکسین برای کش کردن پاسخ ViewSet با در نظر گرفتن user و query params
+    """
+    cache_timeout = 60 * 15  # 15 دقیقه پیش‌فرض
     
-    @method_decorator(cache_page(60 * 15))
+    def get_cache_key(self, request, *args, **kwargs):
+        """
+        ساخت کلید منحصر به فرد برای هر درخواست بر اساس:
+        - مسیر (path)
+        - پارامترهای query
+        - شناسه کاربر (در صورت احراز هویت)
+        """
+        user_id = request.user.id if request.user.is_authenticated else 'anonymous'
+        query_params = frozenset(request.GET.items())
+        return f"view_{request.path}_{user_id}_{query_params}_{kwargs}"
+    
     def list(self, request, *args, **kwargs):
-        return super().list(request, *args, **kwargs)
+        cache_key = self.get_cache_key(request, *args, **kwargs)
+        cached_response = cache.get(cache_key)
+        
+        if cached_response:
+            return cached_response
+        
+        response = super().list(request, *args, **kwargs)
+        cache.set(cache_key, response, self.cache_timeout)
+        return response
     
-    @method_decorator(cache_page(60 * 60))
     def retrieve(self, request, *args, **kwargs):
-        return super().retrieve(request, *args, **kwargs)
-
+        cache_key = self.get_cache_key(request, *args, **kwargs)
+        cached_response = cache.get(cache_key)
+        
+        if cached_response:
+            return cached_response
+        
+        response = super().retrieve(request, *args, **kwargs)
+        cache.set(cache_key, response, self.cache_timeout)
+        return response
 
 class ThrottleMixin:
     """میکسین برای محدودیت نرخ درخواست"""
@@ -126,28 +148,6 @@ class BaseBusinessFilteredViewSet(viewsets.ModelViewSet):
             return self.model.objects.filter(business=self.current_business)
         
         return self.model.objects.all()
-    
-    def get_serializer(self, *args, **kwargs):
-        """اضافه کردن قابلیت انتخاب فیلدهای پویا از طریق پارامترهای query"""
-        # دریافت فیلدهای درخواستی
-        fields_param = self.request.query_params.get('fields')
-        
-        if fields_param:
-            # ایجاد یک serializer جدید با فیلدهای محدود
-            requested_fields = fields_param.split(',')
-            
-            # گرفتن serializer اصلی
-            serializer_class = self.get_serializer_class()
-            
-            # ایجاد serializer با فیلدهای محدود (برای ModelSerializer)
-            class DynamicSerializer(serializer_class):
-                class Meta(serializer_class.Meta):
-                    fields = requested_fields
-            
-            kwargs['context'] = self.get_serializer_context()
-            return DynamicSerializer(*args, **kwargs)
-        
-        return super().get_serializer(*args, **kwargs)
     
     def get_serializer_context(self):
         context = super().get_serializer_context()

@@ -49,7 +49,7 @@ class User(TimeStampedModel,AbstractUser):
     is_registered = models.BooleanField(default=False)
 
     # وضعیت اشتراک
-    has_active_subscription = models.BooleanField(default=False, verbose_name='اشتراک فعال')
+    # has_active_subscription = models.BooleanField(default=False, verbose_name='اشتراک فعال')
     subscription_expires_at = models.DateTimeField(null=True, blank=True, verbose_name='تاریخ انقضای اشتراک')
     
     # قفل برنامه
@@ -108,6 +108,21 @@ class User(TimeStampedModel,AbstractUser):
             # مقدار پیش‌فرض برای username (مثلاً شماره تماس)
             self.username = self.phone_number
         super().save(*args, **kwargs)
+        
+    
+    @property
+    def has_active_subscription(self):
+        """بررسی فعال بودن اشتراک بر اساس تاریخ انقضا"""
+        if not self.subscription_expires_at:
+            return False
+        return self.subscription_expires_at > timezone.now()
+    
+    @property
+    def is_subscription_expired(self):
+        """بررسی منقضی شدن اشتراک"""
+        if not self.subscription_expires_at:
+            return True
+        return self.subscription_expires_at <= timezone.now()
 
 
 class OTP(TimeStampedModel,models.Model):

@@ -1,13 +1,10 @@
-# User/shaparak.py
-"""
-ماژول اتصال به API شاپرک
-"""
-
+# core/shaparak.py
+import re
 import requests
 import json
 import logging
-from typing import Dict, Optional, Any
-from django.conf import settings  # ← این خط رو اضافه کنید
+from typing import Dict, Any
+from django.conf import settings
 
 logger = logging.getLogger(__name__)
 
@@ -17,21 +14,43 @@ class ShaparakAPI:
     کلاس اتصال به API شاپرک برای استعلام هویت
     """
     
-    # آدرس API شاپرک (برای تست و production متفاوت است)
     BASE_URL = getattr(settings, 'SHAPARAK_API_URL', 'https://api.shaparak.ir')
     
     def __init__(self, username: str = None, password: str = None):
-        """
-        مقداردهی اولیه با credentials
-        """
         self.username = username or getattr(settings, 'SHAPARAK_USERNAME', 'test_user')
         self.password = password or getattr(settings, 'SHAPARAK_PASSWORD', 'test_pass')
         self.token = None
     
+    # ✅ اعتبارسنجی کد ملی
+    def _validate_national_code(self, national_code: str) -> bool:
+        """بررسی اعتبار کد ملی"""
+        if not national_code or not isinstance(national_code, str):
+            return False
+        
+        national_code = national_code.strip()
+        
+        if not re.match(r'^\d{10}$', national_code):
+            logger.warning(f"Invalid national_code format: {national_code}")
+            return False
+        
+        return True
+    
+    # ✅ اعتبارسنجی شماره موبایل
+    def _validate_mobile(self, mobile: str) -> bool:
+        """بررسی اعتبار شماره موبایل"""
+        if not mobile or not isinstance(mobile, str):
+            return False
+        
+        mobile = mobile.strip()
+        
+        if not re.match(r'^09\d{9}$', mobile):
+            logger.warning(f"Invalid mobile format: {mobile}")
+            return False
+        
+        return True
+    
     def authenticate(self) -> bool:
-        """
-        احراز هویت در شاپرک و دریافت توکن
-        """
+        """احراز هویت در شاپرک و دریافت توکن"""
         try:
             response = requests.post(
                 f"{self.BASE_URL}/auth/token",
@@ -58,15 +77,22 @@ class ShaparakAPI:
     def verify_identity(self, national_code: str, mobile: str) -> Dict[str, Any]:
         """
         استعلام هویت فرد از شاپرک
-        
-        Args:
-            national_code: کد ملی (۱۰ رقم)
-            mobile: شماره موبایل (۱۱ رقم)
-            
-        Returns:
-            dict: نتیجه استعلام
         """
-        # اگر توکن نداری، اول احراز هویت کن
+        # ✅ اعتبارسنجی ورودی‌ها
+        if not self._validate_national_code(national_code):
+            return {
+                'success': False,
+                'error': 'کد ملی نامعتبر است (باید ۱۰ رقم باشد)',
+                'verified': False
+            }
+        
+        if not self._validate_mobile(mobile):
+            return {
+                'success': False,
+                'error': 'شماره موبایل نامعتبر است (باید با 09 شروع شود و ۱۱ رقم باشد)',
+                'verified': False
+            }
+        
         if not self.token:
             if not self.authenticate():
                 return {
@@ -79,8 +105,8 @@ class ShaparakAPI:
             response = requests.post(
                 f"{self.BASE_URL}/v1/identity/verify",
                 json={
-                    "national_code": national_code,
-                    "mobile": mobile
+                    "national_code": national_code.strip(),
+                    "mobile": mobile.strip()
                 },
                 headers={
                     "Content-Type": "application/json",
@@ -125,6 +151,21 @@ class ShaparakAPI:
         """
         استعلام اطلاعات کسب‌وکار از شاپرک
         """
+        if not economic_code or not isinstance(economic_code, str):
+            return {
+                'success': False,
+                'error': 'کد اقتصادی نامعتبر است',
+                'verified': False
+            }
+        
+        economic_code = economic_code.strip()
+        if not re.match(r'^\d{11,12}$', economic_code):
+            return {
+                'success': False,
+                'error': 'کد اقتصادی باید ۱۱ یا ۱۲ رقم باشد',
+                'verified': False
+            }
+        
         if not self.token:
             if not self.authenticate():
                 return {
@@ -136,6 +177,13 @@ class ShaparakAPI:
         try:
             payload = {"economic_code": economic_code}
             if registration_number:
+                registration_number = registration_number.strip()
+                if not re.match(r'^\d{10}$', registration_number):
+                    return {
+                        'success': False,
+                        'error': 'شماره ثبت باید ۱۰ رقم باشد',
+                        'verified': False
+                    }
                 payload["registration_number"] = registration_number
             
             response = requests.post(
@@ -175,18 +223,31 @@ class ShaparakAPI:
 
 
 # ============================================
-# نمونه استفاده (برای تست)
+# توابع کمکی خارج از کلاس
 # ============================================
+
 def verify_national_code_mock(national_code: str, mobile: str) -> Dict[str, Any]:
     """
     تابع کمکی برای تست - بدون نیاز به اتصال واقعی
-    این رو در محیط تست استفاده کنید
     """
-    # کدهای ملی تستی که همیشه تأیید می‌شن
-    TEST_VALID_CODES = ['1234567890', '9876543210', '0012345678']
+    # اعتبارسنجی در حالت mock
     if not national_code or not isinstance(national_code, str):
         return {'success': False, 'error': 'کد ملی نامعتبر', 'verified': False}
-
+    
+    national_code = national_code.strip()
+    if not re.match(r'^\d{10}$', national_code):
+        return {'success': False, 'error': 'کد ملی باید ۱۰ رقم باشد', 'verified': False}
+    
+    if not mobile or not isinstance(mobile, str):
+        return {'success': False, 'error': 'شماره موبایل نامعتبر', 'verified': False}
+    
+    mobile = mobile.strip()
+    if not re.match(r'^09\d{9}$', mobile):
+        return {'success': False, 'error': 'شماره موبایل باید با 09 شروع شود و ۱۱ رقم باشد', 'verified': False}
+    
+    # کدهای ملی تستی که همیشه تأیید می‌شن
+    TEST_VALID_CODES = ['1234567890', '9876543210', '0012345678']
+    
     if national_code in TEST_VALID_CODES:
         return {
             'success': True,
@@ -199,27 +260,17 @@ def verify_national_code_mock(national_code: str, mobile: str) -> Dict[str, Any]
         }
     
     # برای بقیه کدها، شبیه‌سازی تأیید
-    if len(national_code) == 10 and national_code.isdigit():
-        return {
-            'success': True,
-            'verified': True,  # در واقعیت ممکنه False باشه
-            'name': 'نام',
-            'family': 'نام خانوادگی',
-            'birth_date': '1375/05/15',
-            'national_code': national_code,
-            'gender': 'female'
-        }
-    
     return {
-        'success': False,
-        'error': 'کد ملی نامعتبر',
-        'verified': False
+        'success': True,
+        'verified': True,
+        'name': 'نام',
+        'family': 'نام خانوادگی',
+        'birth_date': '1375/05/15',
+        'national_code': national_code,
+        'gender': 'female'
     }
 
 
-# ============================================
-# تابع اصلی که در views استفاده میشه
-# ============================================
 def verify_identity(national_code: str, mobile: str, use_mock: bool = None) -> Dict[str, Any]:
     """
     تابع اصلی برای استعلام هویت
@@ -232,6 +283,14 @@ def verify_identity(national_code: str, mobile: str, use_mock: bool = None) -> D
     Returns:
         dict: نتیجه استعلام
     """
+    # اعتبارسنجی اولیه قبل از هر چیزی
+    if not national_code or not mobile:
+        return {
+            'success': False,
+            'error': 'کد ملی و شماره موبایل الزامی است',
+            'verified': False
+        }
+    
     # اگر use_mock داده نشده، از تنظیمات بگیر
     if use_mock is None:
         use_mock = getattr(settings, 'SHAPARAK_USE_MOCK', True)

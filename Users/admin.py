@@ -7,7 +7,7 @@ from .models import User, OTP, NationalVerification, TemporaryToken
 class CustomUserAdmin(BaseUserAdmin):
     list_display = ['phone_number', 'first_name', 'last_name', 'national_code', 'user_type', 
                     'is_phone_verified', 'is_national_verified', 'has_active_subscription']
-    list_filter = ['user_type', 'is_phone_verified', 'is_national_verified', 'has_active_subscription', 'is_active']
+    list_filter = ['user_type', 'is_phone_verified', 'is_national_verified', 'is_active']
     search_fields = ['phone_number', 'national_code', 'first_name', 'last_name']
     readonly_fields = ['created_at', 'updated_at']
     
@@ -29,6 +29,14 @@ class CustomUserAdmin(BaseUserAdmin):
     )
     
     ordering = ['-date_joined']
+    
+    def has_active_subscription_display(self, obj):
+        return obj.has_active_subscription
+    has_active_subscription_display.boolean = True
+    has_active_subscription_display.short_description = 'اشتراک فعال'
+    
+    # اگر می‌خواهی در list_display نشون داده شود:
+    list_display = ['id', 'phone_number', 'username', 'first_name', 'last_name', 'user_type', 'has_active_subscription_display', 'is_active']
 
 
 @admin.register(OTP)

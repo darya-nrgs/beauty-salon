@@ -16,7 +16,7 @@ from .models import Staff, StaffLeave, StaffWorkLog, StaffWorkingDay
 from Communications.models import Notification
 from .serializers import StaffSerializer, StaffLeaveSerializer, StaffWorkLogSerializer, StaffWorkingDaySerializer
 from core.utils import generate_access_token, generate_refresh_token
-from core.permissions import OwnerOrActiveStaffPermission, IsStaffUser
+from core.permissions import OwnerOrActiveStaffPermission, IsStaffUser,CanManageStaffSchedule
 from core.views import ExportDataMixin, SearchFilterMixin, BulkCreateMixin, BaseBusinessFilteredViewSet
 from core.services import SmsVoiceService
 from core.views import BaseBusinessMixin  # ✅ اضافه شد
@@ -171,7 +171,7 @@ class StaffWorkingDayViewSet(BaseBusinessFilteredViewSet, BaseStaffViewSetMixin)
 # ========== StaffLeaveViewSet ==========
 class StaffLeaveViewSet(BaseBusinessFilteredViewSet, BaseStaffViewSetMixin):
     """مدیریت مرخصی پرسنل"""
-    permission_classes = [IsAuthenticated, OwnerOrActiveStaffPermission]
+    permission_classes = [IsAuthenticated, OwnerOrActiveStaffPermission,CanManageStaffSchedule]
     serializer_class = StaffLeaveSerializer
     model = StaffLeave
     
@@ -223,7 +223,7 @@ class StaffLeaveViewSet(BaseBusinessFilteredViewSet, BaseStaffViewSetMixin):
 # ========== StaffWorkLogViewSet ==========
 class StaffWorkLogViewSet(BaseBusinessFilteredViewSet, BaseStaffViewSetMixin):
     """مدیریت ساعت کاری روزانه پرسنل"""
-    permission_classes = [IsAuthenticated, OwnerOrActiveStaffPermission]
+    permission_classes = [IsAuthenticated, OwnerOrActiveStaffPermission,CanManageStaffSchedule]
     serializer_class = StaffWorkLogSerializer
     model = StaffWorkLog
     

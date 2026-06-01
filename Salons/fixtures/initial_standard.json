@@ -1,0 +1,250 @@
+[
+  {
+    "model": "Salons.province",
+    "pk": 1,
+    "fields": {
+      "name": "تهران",
+      "code": "00"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 2,
+    "fields": {
+      "name": "گیلان",
+      "code": "01"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 3,
+    "fields": {
+      "name": "مازندران",
+      "code": "02"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 4,
+    "fields": {
+      "name": "آذربایجان شرقی",
+      "code": "03"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 5,
+    "fields": {
+      "name": "آذربایجان غربی",
+      "code": "04"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 6,
+    "fields": {
+      "name": "کرمانشاه",
+      "code": "05"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 7,
+    "fields": {
+      "name": "خوزستان",
+      "code": "06"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 8,
+    "fields": {
+      "name": "فارس",
+      "code": "07"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 9,
+    "fields": {
+      "name": "کرمان",
+      "code": "08"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 10,
+    "fields": {
+      "name": "خراسان رضوی",
+      "code": "09"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 11,
+    "fields": {
+      "name": "اصفهان",
+      "code": "10"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 12,
+    "fields": {
+      "name": "سیستان و بلوچستان",
+      "code": "11"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 13,
+    "fields": {
+      "name": "کردستان",
+      "code": "12"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 14,
+    "fields": {
+      "name": "همدان",
+      "code": "13"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 15,
+    "fields": {
+      "name": "چهارمحال و بختیاری",
+      "code": "14"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 16,
+    "fields": {
+      "name": "لرستان",
+      "code": "15"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 17,
+    "fields": {
+      "name": "ایلام",
+      "code": "16"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 18,
+    "fields": {
+      "name": "کهگیلویه و بویراحمد",
+      "code": "17"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 19,
+    "fields": {
+      "name": "بوشهر",
+      "code": "18"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 20,
+    "fields": {
+      "name": "زنجان",
+      "code": "19"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 21,
+    "fields": {
+      "name": "سمنان",
+      "code": "20"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 22,
+    "fields": {
+      "name": "یزد",
+      "code": "21"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 23,
+    "fields": {
+      "name": "هرمزگان",
+      "code": "22"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 24,
+    "fields": {
+      "name": "اردبیل",
+      "code": "23"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 25,
+    "fields": {
+      "name": "قم",
+      "code": "24"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 26,
+    "fields": {
+      "name": "قزوین",
+      "code": "25"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 27,
+    "fields": {
+      "name": "گلستان",
+      "code": "26"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 28,
+    "fields": {
+      "name": "خراسان شمالی",
+      "code": "27"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 29,
+    "fields": {
+      "name": "خراسان جنوبی",
+      "code": "28"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 30,
+    "fields": {
+      "name": "البرز",
+      "code": "29"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 31,
+    "fields": {
+      "name": "مرکزی",
+      "code": "30"
+    }
+  }
+]

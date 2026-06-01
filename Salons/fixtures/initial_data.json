@@ -1,0 +1,6847 @@
+[
+  {
+    "model": "Salons.province",
+    "pk": 1,
+    "fields": {
+      "name": "تهران",
+      "code": "00"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 2,
+    "fields": {
+      "name": "گیلان",
+      "code": "01"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 3,
+    "fields": {
+      "name": "مازندران",
+      "code": "02"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 4,
+    "fields": {
+      "name": "آذربایجان شرقی",
+      "code": "03"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 5,
+    "fields": {
+      "name": "آذربایجان غربی",
+      "code": "04"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 6,
+    "fields": {
+      "name": "کرمانشاه",
+      "code": "05"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 7,
+    "fields": {
+      "name": "خوزستان",
+      "code": "06"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 8,
+    "fields": {
+      "name": "فارس",
+      "code": "07"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 9,
+    "fields": {
+      "name": "کرمان",
+      "code": "08"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 10,
+    "fields": {
+      "name": "خراسان رضوی",
+      "code": "09"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 11,
+    "fields": {
+      "name": "اصفهان",
+      "code": "10"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 12,
+    "fields": {
+      "name": "سیستان و بلوچستان",
+      "code": "11"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 13,
+    "fields": {
+      "name": "کردستان",
+      "code": "12"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 14,
+    "fields": {
+      "name": "همدان",
+      "code": "13"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 15,
+    "fields": {
+      "name": "چهارمحال و بختیاری",
+      "code": "14"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 16,
+    "fields": {
+      "name": "لرستان",
+      "code": "15"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 17,
+    "fields": {
+      "name": "ایلام",
+      "code": "16"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 18,
+    "fields": {
+      "name": "کهگیلویه و بویراحمد",
+      "code": "17"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 19,
+    "fields": {
+      "name": "بوشهر",
+      "code": "18"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 20,
+    "fields": {
+      "name": "زنجان",
+      "code": "19"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 21,
+    "fields": {
+      "name": "سمنان",
+      "code": "20"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 22,
+    "fields": {
+      "name": "یزد",
+      "code": "21"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 23,
+    "fields": {
+      "name": "هرمزگان",
+      "code": "22"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 24,
+    "fields": {
+      "name": "اردبیل",
+      "code": "23"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 25,
+    "fields": {
+      "name": "قم",
+      "code": "24"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 26,
+    "fields": {
+      "name": "قزوین",
+      "code": "25"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 27,
+    "fields": {
+      "name": "گلستان",
+      "code": "26"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 28,
+    "fields": {
+      "name": "خراسان شمالی",
+      "code": "27"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 29,
+    "fields": {
+      "name": "خراسان جنوبی",
+      "code": "28"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 30,
+    "fields": {
+      "name": "البرز",
+      "code": "29"
+    }
+  },
+  {
+    "model": "Salons.province",
+    "pk": 31,
+    "fields": {
+      "name": "مرکزی",
+      "code": "30"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 1,
+    "fields": {
+      "name": "تهران",
+      "province": 1,
+      "code": "1"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 2,
+    "fields": {
+      "name": "اسلامشهر",
+      "province": 1,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 3,
+    "fields": {
+      "name": "بهارستان",
+      "province": 1,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 4,
+    "fields": {
+      "name": "پاکدشت",
+      "province": 1,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 5,
+    "fields": {
+      "name": "پردیس",
+      "province": 1,
+      "code": "16"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 6,
+    "fields": {
+      "name": "پیشوا",
+      "province": 1,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 7,
+    "fields": {
+      "name": "دماوند",
+      "province": 1,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 8,
+    "fields": {
+      "name": "رباط‌کریم",
+      "province": 1,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 9,
+    "fields": {
+      "name": "ری",
+      "province": 1,
+      "code": "18"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 10,
+    "fields": {
+      "name": "شمیرانات",
+      "province": 1,
+      "code": "19"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 11,
+    "fields": {
+      "name": "شهریار",
+      "province": 1,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 12,
+    "fields": {
+      "name": "فیروزکوه",
+      "province": 1,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 13,
+    "fields": {
+      "name": "قدس",
+      "province": 1,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 14,
+    "fields": {
+      "name": "قرچک",
+      "province": 1,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 15,
+    "fields": {
+      "name": "ملارد",
+      "province": 1,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 16,
+    "fields": {
+      "name": "ورامین",
+      "province": 1,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 17,
+    "fields": {
+      "name": "رشت",
+      "province": 2,
+      "code": "41"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 18,
+    "fields": {
+      "name": "آستارا",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 19,
+    "fields": {
+      "name": "آستانه اشرفیه",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 20,
+    "fields": {
+      "name": "املش",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 21,
+    "fields": {
+      "name": "بندر انزلی",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 22,
+    "fields": {
+      "name": "تالش",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 23,
+    "fields": {
+      "name": "رضوانشهر",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 24,
+    "fields": {
+      "name": "رودبار",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 25,
+    "fields": {
+      "name": "رودسر",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 26,
+    "fields": {
+      "name": "سیاهکل",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 27,
+    "fields": {
+      "name": "شفت",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 28,
+    "fields": {
+      "name": "صومعه‌سرا",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 29,
+    "fields": {
+      "name": "فومن",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 30,
+    "fields": {
+      "name": "لاهیجان",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 31,
+    "fields": {
+      "name": "لنگرود",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 32,
+    "fields": {
+      "name": "ماسال",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 33,
+    "fields": {
+      "name": "خمام",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 34,
+    "fields": {
+      "name": "کوچصفهان",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 35,
+    "fields": {
+      "name": "کیاشهر",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 36,
+    "fields": {
+      "name": "لشت نشا",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 37,
+    "fields": {
+      "name": "منجیل",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 38,
+    "fields": {
+      "name": "هشتپر",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 39,
+    "fields": {
+      "name": "چابکسر",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 40,
+    "fields": {
+      "name": "چاف و چمخاله",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 41,
+    "fields": {
+      "name": "لوشان",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 42,
+    "fields": {
+      "name": "لولمان",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 43,
+    "fields": {
+      "name": "خشکبیجار",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 44,
+    "fields": {
+      "name": "رحیم آباد",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 45,
+    "fields": {
+      "name": "شلمان",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 46,
+    "fields": {
+      "name": "کلاچای",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 47,
+    "fields": {
+      "name": "اسالم",
+      "province": 2,
+      "code": "43"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 48,
+    "fields": {
+      "name": "دیلمان",
+      "province": 2,
+      "code": "44"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 49,
+    "fields": {
+      "name": "ساری",
+      "province": 3,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 50,
+    "fields": {
+      "name": "آمل",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 51,
+    "fields": {
+      "name": "بابل",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 52,
+    "fields": {
+      "name": "بهشهر",
+      "province": 3,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 53,
+    "fields": {
+      "name": "تنکابن",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 54,
+    "fields": {
+      "name": "جویبار",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 55,
+    "fields": {
+      "name": "چالوس",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 56,
+    "fields": {
+      "name": "رامسر",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 57,
+    "fields": {
+      "name": "قائم‌شهر",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 58,
+    "fields": {
+      "name": "محمودآباد",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 59,
+    "fields": {
+      "name": "نکا",
+      "province": 3,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 60,
+    "fields": {
+      "name": "نور",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 61,
+    "fields": {
+      "name": "نوشهر",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 62,
+    "fields": {
+      "name": "بابلسر",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 63,
+    "fields": {
+      "name": "فریدونکنار",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 64,
+    "fields": {
+      "name": "امیرکلا",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 65,
+    "fields": {
+      "name": "نشتارود",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 66,
+    "fields": {
+      "name": "کتالم و سادات‌شهر",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 67,
+    "fields": {
+      "name": "پل سفید",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 68,
+    "fields": {
+      "name": "زیرآب",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 69,
+    "fields": {
+      "name": "کلارآباد",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 70,
+    "fields": {
+      "name": "کیاکلا",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 71,
+    "fields": {
+      "name": "گتاب",
+      "province": 3,
+      "code": "47"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 72,
+    "fields": {
+      "name": "گلوگاه",
+      "province": 3,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 73,
+    "fields": {
+      "name": "مرزن‌آباد",
+      "province": 3,
+      "code": "46"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 74,
+    "fields": {
+      "name": "تبریز",
+      "province": 4,
+      "code": "51"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 75,
+    "fields": {
+      "name": "آذرشهر",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 76,
+    "fields": {
+      "name": "اسکو",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 77,
+    "fields": {
+      "name": "اهر",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 78,
+    "fields": {
+      "name": "بستان‌آباد",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 79,
+    "fields": {
+      "name": "بناب",
+      "province": 4,
+      "code": "55"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 80,
+    "fields": {
+      "name": "جلفا",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 81,
+    "fields": {
+      "name": "چاراویماق",
+      "province": 4,
+      "code": "55"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 82,
+    "fields": {
+      "name": "سراب",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 83,
+    "fields": {
+      "name": "شبستر",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 84,
+    "fields": {
+      "name": "عجب‌شیر",
+      "province": 4,
+      "code": "55"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 85,
+    "fields": {
+      "name": "کلیبر",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 86,
+    "fields": {
+      "name": "مراغه",
+      "province": 4,
+      "code": "55"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 87,
+    "fields": {
+      "name": "مرند",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 88,
+    "fields": {
+      "name": "ملکان",
+      "province": 4,
+      "code": "55"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 89,
+    "fields": {
+      "name": "میانه",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 90,
+    "fields": {
+      "name": "ورزقان",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 91,
+    "fields": {
+      "name": "هریس",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 92,
+    "fields": {
+      "name": "هشترود",
+      "province": 4,
+      "code": "55"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 93,
+    "fields": {
+      "name": "خداآفرین",
+      "province": 4,
+      "code": "54"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 94,
+    "fields": {
+      "name": "صوفیان",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 95,
+    "fields": {
+      "name": "ایلخچی",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 96,
+    "fields": {
+      "name": "خسروشهر",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 97,
+    "fields": {
+      "name": "باسمنج",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 98,
+    "fields": {
+      "name": "سهند",
+      "province": 4,
+      "code": "53"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 99,
+    "fields": {
+      "name": "ارومیه",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 100,
+    "fields": {
+      "name": "اشنویه",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 101,
+    "fields": {
+      "name": "بوکان",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 102,
+    "fields": {
+      "name": "پیرانشهر",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 103,
+    "fields": {
+      "name": "تکاب",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 104,
+    "fields": {
+      "name": "چالدران",
+      "province": 5,
+      "code": "58"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 105,
+    "fields": {
+      "name": "خوی",
+      "province": 5,
+      "code": "58"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 106,
+    "fields": {
+      "name": "سردشت",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 107,
+    "fields": {
+      "name": "سلماس",
+      "province": 5,
+      "code": "58"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 108,
+    "fields": {
+      "name": "شاهین‌دژ",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 109,
+    "fields": {
+      "name": "ماکو",
+      "province": 5,
+      "code": "58"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 110,
+    "fields": {
+      "name": "مهاباد",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 111,
+    "fields": {
+      "name": "میاندوآب",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 112,
+    "fields": {
+      "name": "نقده",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 113,
+    "fields": {
+      "name": "شوط",
+      "province": 5,
+      "code": "58"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 114,
+    "fields": {
+      "name": "پلدشت",
+      "province": 5,
+      "code": "58"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 115,
+    "fields": {
+      "name": "چایپاره",
+      "province": 5,
+      "code": "58"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 116,
+    "fields": {
+      "name": "باروق",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 117,
+    "fields": {
+      "name": "گردکشانه",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 118,
+    "fields": {
+      "name": "محمودآباد",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 119,
+    "fields": {
+      "name": "ربط",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 120,
+    "fields": {
+      "name": "سیلوانه",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 121,
+    "fields": {
+      "name": "سیمینه",
+      "province": 5,
+      "code": "59"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 122,
+    "fields": {
+      "name": "سرو",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 123,
+    "fields": {
+      "name": "قوشچی",
+      "province": 5,
+      "code": "57"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 124,
+    "fields": {
+      "name": "کرمانشاه",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 125,
+    "fields": {
+      "name": "اسلام‌آباد غرب",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 126,
+    "fields": {
+      "name": "پاوه",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 127,
+    "fields": {
+      "name": "ثلاث باباجانی",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 128,
+    "fields": {
+      "name": "جوانرود",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 129,
+    "fields": {
+      "name": "دالاهو",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 130,
+    "fields": {
+      "name": "روانسر",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 131,
+    "fields": {
+      "name": "سرپل ذهاب",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 132,
+    "fields": {
+      "name": "سنقر",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 133,
+    "fields": {
+      "name": "صحنه",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 134,
+    "fields": {
+      "name": "قصر شیرین",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 135,
+    "fields": {
+      "name": "کنگاور",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 136,
+    "fields": {
+      "name": "گیلانغرب",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 137,
+    "fields": {
+      "name": "هرسین",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 138,
+    "fields": {
+      "name": "نوسود",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 139,
+    "fields": {
+      "name": "شاهو",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 140,
+    "fields": {
+      "name": "تازه‌آباد",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 141,
+    "fields": {
+      "name": "کوزران",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 142,
+    "fields": {
+      "name": "بیستون",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 143,
+    "fields": {
+      "name": "سومار",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 144,
+    "fields": {
+      "name": "نودشه",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 145,
+    "fields": {
+      "name": "گهواره",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 146,
+    "fields": {
+      "name": "رباط",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 147,
+    "fields": {
+      "name": "سرمست",
+      "province": 6,
+      "code": "67"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 148,
+    "fields": {
+      "name": "اهواز",
+      "province": 7,
+      "code": "61"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 149,
+    "fields": {
+      "name": "آبادان",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 150,
+    "fields": {
+      "name": "امیدیه",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 151,
+    "fields": {
+      "name": "اندیمشک",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 152,
+    "fields": {
+      "name": "اندیکا",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 153,
+    "fields": {
+      "name": "ایذه",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 154,
+    "fields": {
+      "name": "باغ‌ملک",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 155,
+    "fields": {
+      "name": "بندر ماهشهر",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 156,
+    "fields": {
+      "name": "بهبهان",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 157,
+    "fields": {
+      "name": "خرمشهر",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 158,
+    "fields": {
+      "name": "دزفول",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 159,
+    "fields": {
+      "name": "دشت آزادگان",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 160,
+    "fields": {
+      "name": "رامشیر",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 161,
+    "fields": {
+      "name": "رامهرمز",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 162,
+    "fields": {
+      "name": "شادگان",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 163,
+    "fields": {
+      "name": "شوش",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 164,
+    "fields": {
+      "name": "شوشتر",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 165,
+    "fields": {
+      "name": "کارون",
+      "province": 7,
+      "code": "61"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 166,
+    "fields": {
+      "name": "گتوند",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 167,
+    "fields": {
+      "name": "لالی",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 168,
+    "fields": {
+      "name": "مسجدسلیمان",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 169,
+    "fields": {
+      "name": "هفتکل",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 170,
+    "fields": {
+      "name": "هندیجان",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 171,
+    "fields": {
+      "name": "هویزه",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 172,
+    "fields": {
+      "name": "ملاثانی",
+      "province": 7,
+      "code": "61"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 173,
+    "fields": {
+      "name": "چمران",
+      "province": 7,
+      "code": "63"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 174,
+    "fields": {
+      "name": "حمیدیه",
+      "province": 7,
+      "code": "61"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 175,
+    "fields": {
+      "name": "شیبان",
+      "province": 7,
+      "code": "61"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 176,
+    "fields": {
+      "name": "ویس",
+      "province": 7,
+      "code": "61"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 177,
+    "fields": {
+      "name": "صفی‌آباد",
+      "province": 7,
+      "code": "64"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 178,
+    "fields": {
+      "name": "شیراز",
+      "province": 8,
+      "code": "71"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 179,
+    "fields": {
+      "name": "آباده",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 180,
+    "fields": {
+      "name": "اقلید",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 181,
+    "fields": {
+      "name": "ارسنجان",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 182,
+    "fields": {
+      "name": "استهبان",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 183,
+    "fields": {
+      "name": "بوانات",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 184,
+    "fields": {
+      "name": "پاسارگاد",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 185,
+    "fields": {
+      "name": "جهرم",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 186,
+    "fields": {
+      "name": "خرامه",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 187,
+    "fields": {
+      "name": "خرم‌بید",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 188,
+    "fields": {
+      "name": "خنج",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 189,
+    "fields": {
+      "name": "داراب",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 190,
+    "fields": {
+      "name": "رستم",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 191,
+    "fields": {
+      "name": "زرین‌دشت",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 192,
+    "fields": {
+      "name": "سپیدان",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 193,
+    "fields": {
+      "name": "سروستان",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 194,
+    "fields": {
+      "name": "فراشبند",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 195,
+    "fields": {
+      "name": "فسا",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 196,
+    "fields": {
+      "name": "فیروزآباد",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 197,
+    "fields": {
+      "name": "قیروکارزین",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 198,
+    "fields": {
+      "name": "کازرون",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 199,
+    "fields": {
+      "name": "کوار",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 200,
+    "fields": {
+      "name": "گراش",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 201,
+    "fields": {
+      "name": "لارستان",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 202,
+    "fields": {
+      "name": "لامرد",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 203,
+    "fields": {
+      "name": "مرودشت",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 204,
+    "fields": {
+      "name": "ممسنی",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 205,
+    "fields": {
+      "name": "مهر",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 206,
+    "fields": {
+      "name": "نی‌ریز",
+      "province": 8,
+      "code": "74"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 207,
+    "fields": {
+      "name": "صدرا",
+      "province": 8,
+      "code": "71"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 208,
+    "fields": {
+      "name": "اردکان",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 209,
+    "fields": {
+      "name": "بیضا",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 210,
+    "fields": {
+      "name": "زرقان",
+      "province": 8,
+      "code": "73"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 211,
+    "fields": {
+      "name": "کرمان",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 212,
+    "fields": {
+      "name": "بافت",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 213,
+    "fields": {
+      "name": "بردسیر",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 214,
+    "fields": {
+      "name": "بم",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 215,
+    "fields": {
+      "name": "جیرفت",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 216,
+    "fields": {
+      "name": "رابر",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 217,
+    "fields": {
+      "name": "راور",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 218,
+    "fields": {
+      "name": "رفسنجان",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 219,
+    "fields": {
+      "name": "رودبار جنوب",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 220,
+    "fields": {
+      "name": "ریگان",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 221,
+    "fields": {
+      "name": "زرند",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 222,
+    "fields": {
+      "name": "سیرجان",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 223,
+    "fields": {
+      "name": "شهربابک",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 224,
+    "fields": {
+      "name": "عنبرآباد",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 225,
+    "fields": {
+      "name": "قلعه گنج",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 226,
+    "fields": {
+      "name": "کهنوج",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 227,
+    "fields": {
+      "name": "کوهبنان",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 228,
+    "fields": {
+      "name": "منوجان",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 229,
+    "fields": {
+      "name": "نرماشیر",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 230,
+    "fields": {
+      "name": "فهرج",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 231,
+    "fields": {
+      "name": "انار",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 232,
+    "fields": {
+      "name": "ماهان",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 233,
+    "fields": {
+      "name": "بروات",
+      "province": 9,
+      "code": "76"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 234,
+    "fields": {
+      "name": "جوزم",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 235,
+    "fields": {
+      "name": "خانوک",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 236,
+    "fields": {
+      "name": "درب بهشت",
+      "province": 9,
+      "code": "78"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 237,
+    "fields": {
+      "name": "یزدان شهر",
+      "province": 9,
+      "code": "77"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 238,
+    "fields": {
+      "name": "مشهد",
+      "province": 10,
+      "code": "91"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 239,
+    "fields": {
+      "name": "نیشابور",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 240,
+    "fields": {
+      "name": "سبزوار",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 241,
+    "fields": {
+      "name": "تربت حیدریه",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 242,
+    "fields": {
+      "name": "کاشمر",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 243,
+    "fields": {
+      "name": "قوچان",
+      "province": 10,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 244,
+    "fields": {
+      "name": "تربت جام",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 245,
+    "fields": {
+      "name": "تایباد",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 246,
+    "fields": {
+      "name": "چناران",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 247,
+    "fields": {
+      "name": "سرخس",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 248,
+    "fields": {
+      "name": "گناباد",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 249,
+    "fields": {
+      "name": "فریمان",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 250,
+    "fields": {
+      "name": "درگز",
+      "province": 10,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 251,
+    "fields": {
+      "name": "خواف",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 252,
+    "fields": {
+      "name": "بردسکن",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 253,
+    "fields": {
+      "name": "نقاب",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 254,
+    "fields": {
+      "name": "چکنه",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 255,
+    "fields": {
+      "name": "جغتای",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 256,
+    "fields": {
+      "name": "خلیل‌آباد",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 257,
+    "fields": {
+      "name": "باخرز",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 258,
+    "fields": {
+      "name": "رشتخوار",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 259,
+    "fields": {
+      "name": "داورزن",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 260,
+    "fields": {
+      "name": "سلطان‌آباد",
+      "province": 10,
+      "code": "96"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 261,
+    "fields": {
+      "name": "فیروزه",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 262,
+    "fields": {
+      "name": "قلندرآباد",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 263,
+    "fields": {
+      "name": "کندر",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 264,
+    "fields": {
+      "name": "نصرآباد",
+      "province": 10,
+      "code": "91"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 265,
+    "fields": {
+      "name": "ملک‌آباد",
+      "province": 10,
+      "code": "93"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 266,
+    "fields": {
+      "name": "بار",
+      "province": 10,
+      "code": "95"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 267,
+    "fields": {
+      "name": "دولت‌آباد",
+      "province": 10,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 268,
+    "fields": {
+      "name": "اصفهان",
+      "province": 11,
+      "code": "81"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 269,
+    "fields": {
+      "name": "کاشان",
+      "province": 11,
+      "code": "87"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 270,
+    "fields": {
+      "name": "خمینی‌شهر",
+      "province": 11,
+      "code": "84"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 271,
+    "fields": {
+      "name": "نجف‌آباد",
+      "province": 11,
+      "code": "85"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 272,
+    "fields": {
+      "name": "شاهین‌شهر",
+      "province": 11,
+      "code": "83"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 273,
+    "fields": {
+      "name": "شهرضا",
+      "province": 11,
+      "code": "86"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 274,
+    "fields": {
+      "name": "فلاورجان",
+      "province": 11,
+      "code": "84"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 275,
+    "fields": {
+      "name": "گلپایگان",
+      "province": 11,
+      "code": "87"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 276,
+    "fields": {
+      "name": "لنجان",
+      "province": 11,
+      "code": "84"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 277,
+    "fields": {
+      "name": "مبارکه",
+      "province": 11,
+      "code": "84"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 278,
+    "fields": {
+      "name": "اردستان",
+      "province": 11,
+      "code": "83"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 279,
+    "fields": {
+      "name": "برخوار",
+      "province": 11,
+      "code": "83"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 280,
+    "fields": {
+      "name": "تیران و کرون",
+      "province": 11,
+      "code": "85"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 281,
+    "fields": {
+      "name": "چادگان",
+      "province": 11,
+      "code": "85"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 282,
+    "fields": {
+      "name": "خور و بیابانک",
+      "province": 11,
+      "code": "83"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 283,
+    "fields": {
+      "name": "دهاقان",
+      "province": 11,
+      "code": "86"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 284,
+    "fields": {
+      "name": "سمیرم",
+      "province": 11,
+      "code": "86"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 285,
+    "fields": {
+      "name": "فریدن",
+      "province": 11,
+      "code": "85"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 286,
+    "fields": {
+      "name": "فریدون‌شهر",
+      "province": 11,
+      "code": "85"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 287,
+    "fields": {
+      "name": "نائین",
+      "province": 11,
+      "code": "83"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 288,
+    "fields": {
+      "name": "نطنز",
+      "province": 11,
+      "code": "87"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 289,
+    "fields": {
+      "name": "آران و بیدگل",
+      "province": 11,
+      "code": "87"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 290,
+    "fields": {
+      "name": "خوانسار",
+      "province": 11,
+      "code": "87"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 291,
+    "fields": {
+      "name": "بهارستان",
+      "province": 11,
+      "code": "81"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 292,
+    "fields": {
+      "name": "فولادشهر",
+      "province": 11,
+      "code": "84"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 293,
+    "fields": {
+      "name": "گلشهر",
+      "province": 11,
+      "code": "87"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 294,
+    "fields": {
+      "name": "گلدشت",
+      "province": 11,
+      "code": "85"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 295,
+    "fields": {
+      "name": "زرین‌شهر",
+      "province": 11,
+      "code": "84"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 296,
+    "fields": {
+      "name": "مهاباد",
+      "province": 11,
+      "code": "83"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 297,
+    "fields": {
+      "name": "درچه",
+      "province": 11,
+      "code": "84"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 298,
+    "fields": {
+      "name": "زاهدان",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 299,
+    "fields": {
+      "name": "ایرانشهر",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 300,
+    "fields": {
+      "name": "چابهار",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 301,
+    "fields": {
+      "name": "خاش",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 302,
+    "fields": {
+      "name": "زابل",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 303,
+    "fields": {
+      "name": "سراوان",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 304,
+    "fields": {
+      "name": "نیک‌شهر",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 305,
+    "fields": {
+      "name": "کنارک",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 306,
+    "fields": {
+      "name": "زهک",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 307,
+    "fields": {
+      "name": "سرباز",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 308,
+    "fields": {
+      "name": "راسک",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 309,
+    "fields": {
+      "name": "میرجاوه",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 310,
+    "fields": {
+      "name": "نصرت‌آباد",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 311,
+    "fields": {
+      "name": "بمپور",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 312,
+    "fields": {
+      "name": "بنت",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 313,
+    "fields": {
+      "name": "بزمان",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 314,
+    "fields": {
+      "name": "پیشین",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 315,
+    "fields": {
+      "name": "نگور",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 316,
+    "fields": {
+      "name": "محمدان",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 317,
+    "fields": {
+      "name": "دوست‌محمد",
+      "province": 12,
+      "code": "98"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 318,
+    "fields": {
+      "name": "گلمورتی",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 319,
+    "fields": {
+      "name": "نوک‌آباد",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 320,
+    "fields": {
+      "name": "قصرقند",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 321,
+    "fields": {
+      "name": "جالق",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 322,
+    "fields": {
+      "name": "فنوج",
+      "province": 12,
+      "code": "99"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 323,
+    "fields": {
+      "name": "سنندج",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 324,
+    "fields": {
+      "name": "سقز",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 325,
+    "fields": {
+      "name": "بانه",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 326,
+    "fields": {
+      "name": "قروه",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 327,
+    "fields": {
+      "name": "مریوان",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 328,
+    "fields": {
+      "name": "بیجار",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 329,
+    "fields": {
+      "name": "کامیاران",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 330,
+    "fields": {
+      "name": "دهگلان",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 331,
+    "fields": {
+      "name": "دیواندره",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 332,
+    "fields": {
+      "name": "سریش‌آباد",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 333,
+    "fields": {
+      "name": "یاسوکند",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 334,
+    "fields": {
+      "name": "موچش",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 335,
+    "fields": {
+      "name": "دلبران",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 336,
+    "fields": {
+      "name": "زرینه",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 337,
+    "fields": {
+      "name": "بابارشانی",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 338,
+    "fields": {
+      "name": "چناره",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 339,
+    "fields": {
+      "name": "کانی‌دینار",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 340,
+    "fields": {
+      "name": "شویشه",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 341,
+    "fields": {
+      "name": "برده‌رشه",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 342,
+    "fields": {
+      "name": "توپ‌آغاج",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 343,
+    "fields": {
+      "name": "اورامان تخت",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 344,
+    "fields": {
+      "name": "سروآباد",
+      "province": 13,
+      "code": "66"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 345,
+    "fields": {
+      "name": "همدان",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 346,
+    "fields": {
+      "name": "ملایر",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 347,
+    "fields": {
+      "name": "نهاوند",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 348,
+    "fields": {
+      "name": "تویسرکان",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 349,
+    "fields": {
+      "name": "اسدآباد",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 350,
+    "fields": {
+      "name": "بهار",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 351,
+    "fields": {
+      "name": "کبودرآهنگ",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 352,
+    "fields": {
+      "name": "رزن",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 353,
+    "fields": {
+      "name": "فامنین",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 354,
+    "fields": {
+      "name": "لالجین",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 355,
+    "fields": {
+      "name": "مریانج",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 356,
+    "fields": {
+      "name": "جورقان",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 357,
+    "fields": {
+      "name": "قهاوند",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 358,
+    "fields": {
+      "name": "صالح‌آباد",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 359,
+    "fields": {
+      "name": "فیروزان",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 360,
+    "fields": {
+      "name": "گیان",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 361,
+    "fields": {
+      "name": "ازندریان",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 362,
+    "fields": {
+      "name": "برزول",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 363,
+    "fields": {
+      "name": "دمق",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 364,
+    "fields": {
+      "name": "زنگنه",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 365,
+    "fields": {
+      "name": "سامن",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 366,
+    "fields": {
+      "name": "شیرین‌سو",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 367,
+    "fields": {
+      "name": "قروه درجزین",
+      "province": 14,
+      "code": "65"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 368,
+    "fields": {
+      "name": "شهرکرد",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 369,
+    "fields": {
+      "name": "بروجن",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 370,
+    "fields": {
+      "name": "فارسان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 371,
+    "fields": {
+      "name": "لردگان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 372,
+    "fields": {
+      "name": "اردل",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 373,
+    "fields": {
+      "name": "کیار",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 374,
+    "fields": {
+      "name": "کوهرنگ",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 375,
+    "fields": {
+      "name": "سامان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 376,
+    "fields": {
+      "name": "بن",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 377,
+    "fields": {
+      "name": "فرخ شهر",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 378,
+    "fields": {
+      "name": "جونقان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 379,
+    "fields": {
+      "name": "باباحیدر",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 380,
+    "fields": {
+      "name": "پردنجان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 381,
+    "fields": {
+      "name": "بلداجی",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 382,
+    "fields": {
+      "name": "آلونی",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 383,
+    "fields": {
+      "name": "گندمان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 384,
+    "fields": {
+      "name": "نافچ",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 385,
+    "fields": {
+      "name": "هفشجان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 386,
+    "fields": {
+      "name": "شلمزار",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 387,
+    "fields": {
+      "name": "سودجان",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 388,
+    "fields": {
+      "name": "صمصامی",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 389,
+    "fields": {
+      "name": "سرخون",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 390,
+    "fields": {
+      "name": "کاج",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 391,
+    "fields": {
+      "name": "چلیچه",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 392,
+    "fields": {
+      "name": "مال‌خلیفه",
+      "province": 15,
+      "code": "88"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 393,
+    "fields": {
+      "name": "خرم‌آباد",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 394,
+    "fields": {
+      "name": "بروجرد",
+      "province": 16,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 395,
+    "fields": {
+      "name": "دورود",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 396,
+    "fields": {
+      "name": "الیگودرز",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 397,
+    "fields": {
+      "name": "کوهدشت",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 398,
+    "fields": {
+      "name": "ازنا",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 399,
+    "fields": {
+      "name": "پلدختر",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 400,
+    "fields": {
+      "name": "نورآباد",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 401,
+    "fields": {
+      "name": "الشتر",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 402,
+    "fields": {
+      "name": "معمولان",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 403,
+    "fields": {
+      "name": "کونانی",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 404,
+    "fields": {
+      "name": "زاغه",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 405,
+    "fields": {
+      "name": "چغلوندی",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 406,
+    "fields": {
+      "name": "سپیددشت",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 407,
+    "fields": {
+      "name": "سراب‌دوره",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 408,
+    "fields": {
+      "name": "فیروزآباد",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 409,
+    "fields": {
+      "name": "چقابل",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 410,
+    "fields": {
+      "name": "ویسیان",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 411,
+    "fields": {
+      "name": "شول‌آباد",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 412,
+    "fields": {
+      "name": "گراب",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 413,
+    "fields": {
+      "name": "چالانچولان",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 414,
+    "fields": {
+      "name": "بیران‌شهر",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 415,
+    "fields": {
+      "name": "درب‌گنبد",
+      "province": 16,
+      "code": "68"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 416,
+    "fields": {
+      "name": "ایلام",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 417,
+    "fields": {
+      "name": "دهلران",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 418,
+    "fields": {
+      "name": "آبدانان",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 419,
+    "fields": {
+      "name": "دره‌شهر",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 420,
+    "fields": {
+      "name": "ایوان",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 421,
+    "fields": {
+      "name": "شیروان و چرداول",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 422,
+    "fields": {
+      "name": "مهران",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 423,
+    "fields": {
+      "name": "سرابله",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 424,
+    "fields": {
+      "name": "بدره",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 425,
+    "fields": {
+      "name": "لومار",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 426,
+    "fields": {
+      "name": "موسیان",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 427,
+    "fields": {
+      "name": "زرنه",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 428,
+    "fields": {
+      "name": "توحید",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 429,
+    "fields": {
+      "name": "دلگشا",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 430,
+    "fields": {
+      "name": "پهله",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 431,
+    "fields": {
+      "name": "مورموری",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 432,
+    "fields": {
+      "name": "میمه",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 433,
+    "fields": {
+      "name": "ارکواز",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 434,
+    "fields": {
+      "name": "سراب‌باغ",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 435,
+    "fields": {
+      "name": "صالح‌آباد",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 436,
+    "fields": {
+      "name": "چوار",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 437,
+    "fields": {
+      "name": "مهر",
+      "province": 17,
+      "code": "69"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 438,
+    "fields": {
+      "name": "یاسوج",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 439,
+    "fields": {
+      "name": "دوگنبدان",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 440,
+    "fields": {
+      "name": "دهدشت",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 441,
+    "fields": {
+      "name": "باشت",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 442,
+    "fields": {
+      "name": "چرام",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 443,
+    "fields": {
+      "name": "سی‌سخت",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 444,
+    "fields": {
+      "name": "لیکک",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 445,
+    "fields": {
+      "name": "مارگون",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 446,
+    "fields": {
+      "name": "دیشموک",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 447,
+    "fields": {
+      "name": "قلعه رئیسی",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 448,
+    "fields": {
+      "name": "پاتاوه",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 449,
+    "fields": {
+      "name": "چیتاب",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 450,
+    "fields": {
+      "name": "گراب سفلی",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 451,
+    "fields": {
+      "name": "لنده",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 452,
+    "fields": {
+      "name": "سوق",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 453,
+    "fields": {
+      "name": "مادوان",
+      "province": 18,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 454,
+    "fields": {
+      "name": "بوشهر",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 455,
+    "fields": {
+      "name": "برازجان",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 456,
+    "fields": {
+      "name": "گناوه",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 457,
+    "fields": {
+      "name": "خورموج",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 458,
+    "fields": {
+      "name": "کنگان",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 459,
+    "fields": {
+      "name": "دیلم",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 460,
+    "fields": {
+      "name": "جم",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 461,
+    "fields": {
+      "name": "عسلویه",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 462,
+    "fields": {
+      "name": "اهرم",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 463,
+    "fields": {
+      "name": "دیر",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 464,
+    "fields": {
+      "name": "دشتی",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 465,
+    "fields": {
+      "name": "شبانکاره",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 466,
+    "fields": {
+      "name": "کاکی",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 467,
+    "fields": {
+      "name": "وحدتیه",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 468,
+    "fields": {
+      "name": "بندر ریگ",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 469,
+    "fields": {
+      "name": "دالکی",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 470,
+    "fields": {
+      "name": "آبدان",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 471,
+    "fields": {
+      "name": "بردخون",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 472,
+    "fields": {
+      "name": "بندر دیلم",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 473,
+    "fields": {
+      "name": "تنگ ارم",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 474,
+    "fields": {
+      "name": "چغادک",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 475,
+    "fields": {
+      "name": "دلوار",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 476,
+    "fields": {
+      "name": "ریز",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 477,
+    "fields": {
+      "name": "سعدآباد",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 478,
+    "fields": {
+      "name": "شنبه",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 479,
+    "fields": {
+      "name": "نخل تقی",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 480,
+    "fields": {
+      "name": "بیدخون",
+      "province": 19,
+      "code": "75"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 481,
+    "fields": {
+      "name": "زنجان",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 482,
+    "fields": {
+      "name": "ابهر",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 483,
+    "fields": {
+      "name": "خرمدره",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 484,
+    "fields": {
+      "name": "هیدج",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 485,
+    "fields": {
+      "name": "قیدار",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 486,
+    "fields": {
+      "name": "آب‌بر",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 487,
+    "fields": {
+      "name": "زرین‌رود",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 488,
+    "fields": {
+      "name": "ماه‌نشان",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 489,
+    "fields": {
+      "name": "صائین‌قلعه",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 490,
+    "fields": {
+      "name": "سلطانیه",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 491,
+    "fields": {
+      "name": "دندی",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 492,
+    "fields": {
+      "name": "گرماب",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 493,
+    "fields": {
+      "name": "چورزق",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 494,
+    "fields": {
+      "name": "حلب",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 495,
+    "fields": {
+      "name": "سجاس",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 496,
+    "fields": {
+      "name": "زرین‌آباد",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 497,
+    "fields": {
+      "name": "ارمغانخانه",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 498,
+    "fields": {
+      "name": "کرسف",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 499,
+    "fields": {
+      "name": "نوربهار",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 500,
+    "fields": {
+      "name": "نیک‌پی",
+      "province": 20,
+      "code": "45"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 501,
+    "fields": {
+      "name": "سمنان",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 502,
+    "fields": {
+      "name": "شاهرود",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 503,
+    "fields": {
+      "name": "دامغان",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 504,
+    "fields": {
+      "name": "گرمسار",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 505,
+    "fields": {
+      "name": "مهدی‌شهر",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 506,
+    "fields": {
+      "name": "امیریه",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 507,
+    "fields": {
+      "name": "آرادان",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 508,
+    "fields": {
+      "name": "بسطام",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 509,
+    "fields": {
+      "name": "شهمیرزاد",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 510,
+    "fields": {
+      "name": "کلاته خیج",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 511,
+    "fields": {
+      "name": "میامی",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 512,
+    "fields": {
+      "name": "درجزین",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 513,
+    "fields": {
+      "name": "دیباج",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 514,
+    "fields": {
+      "name": "سرخه",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 515,
+    "fields": {
+      "name": "مجن",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 516,
+    "fields": {
+      "name": "کلاته",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 517,
+    "fields": {
+      "name": "رودیان",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 518,
+    "fields": {
+      "name": "بیارجمند",
+      "province": 21,
+      "code": "36"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 519,
+    "fields": {
+      "name": "کهن‌آباد",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 520,
+    "fields": {
+      "name": "ایوانکی",
+      "province": 21,
+      "code": "35"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 521,
+    "fields": {
+      "name": "یزد",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 522,
+    "fields": {
+      "name": "اردکان",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 523,
+    "fields": {
+      "name": "میبد",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 524,
+    "fields": {
+      "name": "بافق",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 525,
+    "fields": {
+      "name": "ابرکوه",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 526,
+    "fields": {
+      "name": "تفت",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 527,
+    "fields": {
+      "name": "مهریز",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 528,
+    "fields": {
+      "name": "اشکذر",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 529,
+    "fields": {
+      "name": "هرات",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 530,
+    "fields": {
+      "name": "خضرآباد",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 531,
+    "fields": {
+      "name": "مروست",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 532,
+    "fields": {
+      "name": "بهاباد",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 533,
+    "fields": {
+      "name": "ندوشن",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 534,
+    "fields": {
+      "name": "بفروئیه",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 535,
+    "fields": {
+      "name": "عقدا",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 536,
+    "fields": {
+      "name": "زارچ",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 537,
+    "fields": {
+      "name": "نیر",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 538,
+    "fields": {
+      "name": "احمدآباد",
+      "province": 22,
+      "code": "89"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 539,
+    "fields": {
+      "name": "بندرعباس",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 540,
+    "fields": {
+      "name": "قشم",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 541,
+    "fields": {
+      "name": "کیش",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 542,
+    "fields": {
+      "name": "میناب",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 543,
+    "fields": {
+      "name": "بندر لنگه",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 544,
+    "fields": {
+      "name": "جاسک",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 545,
+    "fields": {
+      "name": "رودان",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 546,
+    "fields": {
+      "name": "حاجی‌آباد",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 547,
+    "fields": {
+      "name": "بندر خمیر",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 548,
+    "fields": {
+      "name": "پارسیان",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 549,
+    "fields": {
+      "name": "بستک",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 550,
+    "fields": {
+      "name": "بندر جاسک",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 551,
+    "fields": {
+      "name": "سیریک",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 552,
+    "fields": {
+      "name": "کنگ",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 553,
+    "fields": {
+      "name": "قلعه قاضی",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 554,
+    "fields": {
+      "name": "درگهان",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 555,
+    "fields": {
+      "name": "سوزا",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 556,
+    "fields": {
+      "name": "تخت",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 557,
+    "fields": {
+      "name": "هرمز",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 558,
+    "fields": {
+      "name": "دهبارز",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 559,
+    "fields": {
+      "name": "سردشت",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 560,
+    "fields": {
+      "name": "فین",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 561,
+    "fields": {
+      "name": "ابوموسی",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 562,
+    "fields": {
+      "name": "تیرور",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 563,
+    "fields": {
+      "name": "زیارتعلی",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 564,
+    "fields": {
+      "name": "لمزان",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 565,
+    "fields": {
+      "name": "رویدر",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 566,
+    "fields": {
+      "name": "گوهران",
+      "province": 23,
+      "code": "79"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 567,
+    "fields": {
+      "name": "اردبیل",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 568,
+    "fields": {
+      "name": "پارس‌آباد",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 569,
+    "fields": {
+      "name": "مشگین‌شهر",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 570,
+    "fields": {
+      "name": "خلخال",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 571,
+    "fields": {
+      "name": "گرمی",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 572,
+    "fields": {
+      "name": "بیله‌سوار",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 573,
+    "fields": {
+      "name": "نمین",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 574,
+    "fields": {
+      "name": "نیر",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 575,
+    "fields": {
+      "name": "کوثر",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 576,
+    "fields": {
+      "name": "سرعین",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 577,
+    "fields": {
+      "name": "جعفرآباد",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 578,
+    "fields": {
+      "name": "اصلاندوز",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 579,
+    "fields": {
+      "name": "تازه‌کند",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 580,
+    "fields": {
+      "name": "لاهرود",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 581,
+    "fields": {
+      "name": "هیر",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 582,
+    "fields": {
+      "name": "گیوی",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 583,
+    "fields": {
+      "name": "کلور",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 584,
+    "fields": {
+      "name": "عنبران",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 585,
+    "fields": {
+      "name": "رضی",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 586,
+    "fields": {
+      "name": "آبی‌بیگلو",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 587,
+    "fields": {
+      "name": "فخرآباد",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 588,
+    "fields": {
+      "name": "قصابه",
+      "province": 24,
+      "code": "56"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 589,
+    "fields": {
+      "name": "قم",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 590,
+    "fields": {
+      "name": "جعفریه",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 591,
+    "fields": {
+      "name": "دستجرد",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 592,
+    "fields": {
+      "name": "سلفچگان",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 593,
+    "fields": {
+      "name": "قنوات",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 594,
+    "fields": {
+      "name": "کهک",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 595,
+    "fields": {
+      "name": "پردیسان",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 596,
+    "fields": {
+      "name": "قلعه چم",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 597,
+    "fields": {
+      "name": "قمرود",
+      "province": 25,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 598,
+    "fields": {
+      "name": "قزوین",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 599,
+    "fields": {
+      "name": "تاکستان",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 600,
+    "fields": {
+      "name": "الوند",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 601,
+    "fields": {
+      "name": "آبیک",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 602,
+    "fields": {
+      "name": "بوئین زهرا",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 603,
+    "fields": {
+      "name": "محمدیه",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 604,
+    "fields": {
+      "name": "اقبالیه",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 605,
+    "fields": {
+      "name": "آبگرم",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 606,
+    "fields": {
+      "name": "ارداق",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 607,
+    "fields": {
+      "name": "اسفرورین",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 608,
+    "fields": {
+      "name": "خاکعلی",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 609,
+    "fields": {
+      "name": "خرمدشت",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 610,
+    "fields": {
+      "name": "دانسفهان",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 611,
+    "fields": {
+      "name": "رازمیان",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 612,
+    "fields": {
+      "name": "سگزآباد",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 613,
+    "fields": {
+      "name": "سیردان",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 614,
+    "fields": {
+      "name": "شال",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 615,
+    "fields": {
+      "name": "شریفیه",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 616,
+    "fields": {
+      "name": "ضیاءآباد",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 617,
+    "fields": {
+      "name": "معلم کلایه",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 618,
+    "fields": {
+      "name": "نرجه",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 619,
+    "fields": {
+      "name": "کوهین",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 620,
+    "fields": {
+      "name": "محمودآباد نمونه",
+      "province": 26,
+      "code": "34"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 621,
+    "fields": {
+      "name": "گرگان",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 622,
+    "fields": {
+      "name": "گنبدکاووس",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 623,
+    "fields": {
+      "name": "بندر ترکمن",
+      "province": 27,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 624,
+    "fields": {
+      "name": "علی‌آباد کتول",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 625,
+    "fields": {
+      "name": "آق‌قلا",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 626,
+    "fields": {
+      "name": "کردکوی",
+      "province": 27,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 627,
+    "fields": {
+      "name": "مینودشت",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 628,
+    "fields": {
+      "name": "بندرگز",
+      "province": 27,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 629,
+    "fields": {
+      "name": "کلاله",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 630,
+    "fields": {
+      "name": "آزادشهر",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 631,
+    "fields": {
+      "name": "رامیان",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 632,
+    "fields": {
+      "name": "گالیکش",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 633,
+    "fields": {
+      "name": "گمیشان",
+      "province": 27,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 634,
+    "fields": {
+      "name": "مراوه‌تپه",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 635,
+    "fields": {
+      "name": "سیمین‌شهر",
+      "province": 27,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 636,
+    "fields": {
+      "name": "خان‌ببین",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 637,
+    "fields": {
+      "name": "دلند",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 638,
+    "fields": {
+      "name": "سرخنکلاته",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 639,
+    "fields": {
+      "name": "نگین‌شهر",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 640,
+    "fields": {
+      "name": "نوده خاندوز",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 641,
+    "fields": {
+      "name": "نوکنده",
+      "province": 27,
+      "code": "48"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 642,
+    "fields": {
+      "name": "اینچه‌برون",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 643,
+    "fields": {
+      "name": "جلین",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 644,
+    "fields": {
+      "name": "فراغی",
+      "province": 27,
+      "code": "49"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 645,
+    "fields": {
+      "name": "بجنورد",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 646,
+    "fields": {
+      "name": "شیروان",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 647,
+    "fields": {
+      "name": "اسفراین",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 648,
+    "fields": {
+      "name": "آشخانه",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 649,
+    "fields": {
+      "name": "جاجرم",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 650,
+    "fields": {
+      "name": "گرمه",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 651,
+    "fields": {
+      "name": "فاروج",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 652,
+    "fields": {
+      "name": "راز",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 653,
+    "fields": {
+      "name": "پیش‌قلعه",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 654,
+    "fields": {
+      "name": "قاضی",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 655,
+    "fields": {
+      "name": "شوقان",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 656,
+    "fields": {
+      "name": "صفی‌آباد",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 657,
+    "fields": {
+      "name": "ایور",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 658,
+    "fields": {
+      "name": "درق",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 659,
+    "fields": {
+      "name": "آوا",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 660,
+    "fields": {
+      "name": "حصار گرمخان",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 661,
+    "fields": {
+      "name": "زیارت",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 662,
+    "fields": {
+      "name": "سنخواست",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 663,
+    "fields": {
+      "name": "چناران شهر",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 664,
+    "fields": {
+      "name": "تیتکانلو",
+      "province": 28,
+      "code": "94"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 665,
+    "fields": {
+      "name": "بیرجند",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 666,
+    "fields": {
+      "name": "قاین",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 667,
+    "fields": {
+      "name": "طبس",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 668,
+    "fields": {
+      "name": "فردوس",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 669,
+    "fields": {
+      "name": "نهبندان",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 670,
+    "fields": {
+      "name": "سربیشه",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 671,
+    "fields": {
+      "name": "بشرویه",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 672,
+    "fields": {
+      "name": "سرایان",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 673,
+    "fields": {
+      "name": "خوسف",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 674,
+    "fields": {
+      "name": "اسدیه",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 675,
+    "fields": {
+      "name": "زهان",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 676,
+    "fields": {
+      "name": "حاجی‌آباد",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 677,
+    "fields": {
+      "name": "آیسک",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 678,
+    "fields": {
+      "name": "نیمبلوک",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 679,
+    "fields": {
+      "name": "دیهوک",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 680,
+    "fields": {
+      "name": "ارسک",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 681,
+    "fields": {
+      "name": "مود",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 682,
+    "fields": {
+      "name": "خضری دشت بیاض",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 683,
+    "fields": {
+      "name": "قهستان",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 684,
+    "fields": {
+      "name": "گزیک",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 685,
+    "fields": {
+      "name": "محمدشهر",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 686,
+    "fields": {
+      "name": "اسلامیه",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 687,
+    "fields": {
+      "name": "عشق‌آباد",
+      "province": 29,
+      "code": "97"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 688,
+    "fields": {
+      "name": "کرج",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 689,
+    "fields": {
+      "name": "فردیس",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 690,
+    "fields": {
+      "name": "هشتگرد",
+      "province": 30,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 691,
+    "fields": {
+      "name": "نظرآباد",
+      "province": 30,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 692,
+    "fields": {
+      "name": "محمدشهر",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 693,
+    "fields": {
+      "name": "ماهدشت",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 694,
+    "fields": {
+      "name": "مشکین‌دشت",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 695,
+    "fields": {
+      "name": "کمال‌شهر",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 696,
+    "fields": {
+      "name": "چهارباغ",
+      "province": 30,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 697,
+    "fields": {
+      "name": "آسارا",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 698,
+    "fields": {
+      "name": "اشتهارد",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 699,
+    "fields": {
+      "name": "تنکمان",
+      "province": 30,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 700,
+    "fields": {
+      "name": "گرمدره",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 701,
+    "fields": {
+      "name": "گلسار",
+      "province": 30,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 702,
+    "fields": {
+      "name": "شهرجدید هشتگرد",
+      "province": 30,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 703,
+    "fields": {
+      "name": "طالقان",
+      "province": 30,
+      "code": "31"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 704,
+    "fields": {
+      "name": "کوهسار",
+      "province": 30,
+      "code": "33"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 705,
+    "fields": {
+      "name": "اراک",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 706,
+    "fields": {
+      "name": "ساوه",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 707,
+    "fields": {
+      "name": "خمین",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 708,
+    "fields": {
+      "name": "محلات",
+      "province": 31,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 709,
+    "fields": {
+      "name": "دلیجان",
+      "province": 31,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 710,
+    "fields": {
+      "name": "شازند",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 711,
+    "fields": {
+      "name": "آشتیان",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 712,
+    "fields": {
+      "name": "تفرش",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 713,
+    "fields": {
+      "name": "خنداب",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 714,
+    "fields": {
+      "name": "فرمهین",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 715,
+    "fields": {
+      "name": "کمیجان",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 716,
+    "fields": {
+      "name": "مامونیه",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 717,
+    "fields": {
+      "name": "زرندیه",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 718,
+    "fields": {
+      "name": "پرندک",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 719,
+    "fields": {
+      "name": "خشکرود",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 720,
+    "fields": {
+      "name": "رازقان",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 721,
+    "fields": {
+      "name": "غرق‌آباد",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 722,
+    "fields": {
+      "name": "آوه",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 723,
+    "fields": {
+      "name": "جاورسیان",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 724,
+    "fields": {
+      "name": "خنجین",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 725,
+    "fields": {
+      "name": "داودآباد",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 726,
+    "fields": {
+      "name": "ساروق",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 727,
+    "fields": {
+      "name": "شهباز",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 728,
+    "fields": {
+      "name": "مهاجران",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 729,
+    "fields": {
+      "name": "میلاجرد",
+      "province": 31,
+      "code": "38"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 730,
+    "fields": {
+      "name": "نراق",
+      "province": 31,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 731,
+    "fields": {
+      "name": "نوبران",
+      "province": 31,
+      "code": "39"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 732,
+    "fields": {
+      "name": "نیمور",
+      "province": 31,
+      "code": "37"
+    }
+  },
+  {
+    "model": "Salons.city",
+    "pk": 733,
+    "fields": {
+      "name": "هندودر",
+      "province": 31,
+      "code": "38"
+    }
+  }
+]

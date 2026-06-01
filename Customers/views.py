@@ -17,10 +17,10 @@ from core.views import SearchFilterMixin, ExportDataMixin, BaseBusinessFilteredV
 from core.services import SmsVoiceService
 from Services.models import Service
 from Staff.models import Staff
-
+from core.mixins import DynamicFieldsMixin
 
 # ========== CustomerViewSet ==========
-class CustomerViewSet(SearchFilterMixin, ExportDataMixin, BaseBusinessFilteredViewSet, BaseBusinessMixin):
+class CustomerViewSet(DynamicFieldsMixin,SearchFilterMixin, ExportDataMixin, BaseBusinessFilteredViewSet, BaseBusinessMixin):
     model = Customer
     serializer_class = CustomerSerializer
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
@@ -28,20 +28,6 @@ class CustomerViewSet(SearchFilterMixin, ExportDataMixin, BaseBusinessFilteredVi
     search_fields = ['first_name', 'last_name', 'phone_number']
     ordering_fields = ['created_at', 'total_visits', 'total_spent', 'rating']
     ordering = ['-created_at']
-    
-    def get_queryset(self):
-        if getattr(self, 'swagger_fake_view', False):
-            return Customer.objects.none()
-        
-        user = self.request.user
-        if user.is_superuser:
-            return Customer.objects.all().prefetch_related('businesses')
-        
-        business = self.get_business(self.request)
-        if not business:
-            return Customer.objects.none()
-        
-        return Customer.objects.filter(businesses=business).prefetch_related('businesses')
     
     def get_permissions(self):
         if self.action == 'create':
@@ -72,7 +58,7 @@ class CustomerViewSet(SearchFilterMixin, ExportDataMixin, BaseBusinessFilteredVi
 
 
 # ========== AppointmentViewSet ==========
-class AppointmentViewSet(BaseBusinessFilteredViewSet, BaseBusinessMixin):
+class AppointmentViewSet(DynamicFieldsMixin,BaseBusinessFilteredViewSet, BaseBusinessMixin):
     model = Appointment
     serializer_class = AppointmentSerializer
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
@@ -80,22 +66,6 @@ class AppointmentViewSet(BaseBusinessFilteredViewSet, BaseBusinessMixin):
     search_fields = ['customer__first_name', 'customer__last_name', 'customer__phone_number', 'services__name']
     ordering_fields = ['appointment_date', 'appointment_time', 'created_at']
     ordering = ['-appointment_date', '-appointment_time']
-    
-    def get_queryset(self):
-        if getattr(self, 'swagger_fake_view', False):
-            return Appointment.objects.none()
-        
-        user = self.request.user
-        if user.is_superuser:
-            return Appointment.objects.all().select_related('customer', 'staff', 'business').prefetch_related('services')
-        
-        business = self.get_business(self.request)
-        if not business:
-            return Appointment.objects.none()
-        
-        return Appointment.objects.filter(business=business).select_related(
-            'customer', 'staff', 'business'
-        ).prefetch_related('services')
     
     def get_serializer_context(self):
         context = super().get_serializer_context()
@@ -259,7 +229,7 @@ class AppointmentViewSet(BaseBusinessFilteredViewSet, BaseBusinessMixin):
 
 
 # ========== ServiceRatingViewSet ==========
-class ServiceRatingViewSet(viewsets.ModelViewSet):
+class ServiceRatingViewSet(DynamicFieldsMixin,viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
     serializer_class = ServiceRatingSerializer
     
@@ -269,11 +239,6 @@ class ServiceRatingViewSet(viewsets.ModelViewSet):
         return ServiceRating.objects.filter(
             appointment__business__owner=self.request.user
         ).select_related('customer', 'appointment', 'appointment__business')
-    
-    def get_serializer(self, *args, **kwargs):
-        if fields_param := self.request.query_params.get('fields'):
-            kwargs['fields'] = fields_param.split(',')
-        return super().get_serializer(*args, **kwargs)
     
     @action(detail=False, methods=['post'])
     def rate(self, request):
