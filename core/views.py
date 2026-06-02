@@ -8,11 +8,35 @@ from rest_framework.throttling import UserRateThrottle, AnonRateThrottle
 from rest_framework.filters import SearchFilter
 from django.core.cache import cache
 from django.http import HttpResponse
-from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_page
-from rest_framework import serializers
 from django.core.exceptions import ValidationError
 logger = logging.getLogger(__name__)
+from rest_framework.views import exception_handler as drf_exception_handler
+
+
+def custom_exception_handler(exc, context):
+    """
+    سفارشی‌سازی خطاهای API
+    """
+    response = drf_exception_handler(exc, context)
+    
+    if response is not None:
+        error_messages = {
+            429: ('شما بیش از حد مجاز درخواست ارسال کرده‌اید. لطفاً بعداً تلاش کنید.', 429),
+            403: ('شما دسترسی لازم برای این عملیات را ندارید.', 403),
+            401: ('لطفاً ابتدا وارد شوید.', 401),
+        }
+        
+        if response.status_code in error_messages:
+            msg, code = error_messages[response.status_code]
+            response.data = {
+                'error': msg,
+                'status_code': code
+            }
+            if response.status_code == 429 and 'detail' in response.data:
+                response.data['detail'] = response.data.get('detail', '')
+    
+    return response
+
 
 class CachePageMixin:
     """
@@ -22,10 +46,7 @@ class CachePageMixin:
     
     def get_cache_key(self, request, *args, **kwargs):
         """
-        ساخت کلید منحصر به فرد برای هر درخواست بر اساس:
-        - مسیر (path)
-        - پارامترهای query
-        - شناسه کاربر (در صورت احراز هویت)
+        ساخت کلید منحصر به فرد برای هر درخواست
         """
         user_id = request.user.id if request.user.is_authenticated else 'anonymous'
         query_params = frozenset(request.GET.items())
@@ -39,6 +60,9 @@ class CachePageMixin:
             return cached_response
         
         response = super().list(request, *args, **kwargs)
+        
+        # ✅ رندر کردن response قبل از کش
+        response.render()
         cache.set(cache_key, response, self.cache_timeout)
         return response
     
@@ -50,9 +74,13 @@ class CachePageMixin:
             return cached_response
         
         response = super().retrieve(request, *args, **kwargs)
+        
+        # ✅ رندر کردن response قبل از کش
+        response.render()
         cache.set(cache_key, response, self.cache_timeout)
         return response
-
+    
+    
 class ThrottleMixin:
     """میکسین برای محدودیت نرخ درخواست"""
     

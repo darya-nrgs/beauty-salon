@@ -1,19 +1,19 @@
+# Salons/admin.py
 from django.contrib import admin
-from django.contrib.admin import SimpleListFilter
-from django.forms import ModelChoiceField
-from .models import Business, BusinessHours, Province, City
+from .models import Business, BusinessHours, City, Province
+from Users.models import User
 
 
-class OwnerFilter(SimpleListFilter):
-    """فیلتر سفارشی برای نمایش سالن‌های متعلق به مالک جاری"""
+class OwnerFilter(admin.SimpleListFilter):
     title = 'مالک'
     parameter_name = 'owner'
 
     def lookups(self, request, model_admin):
         if request.user.is_superuser:
-            from Users.models import User
-            return [(u.id, str(u)) for u in User.objects.filter(user_type='owner')]
-        return [(request.user.id, str(request.user))]
+            owners = User.objects.filter(user_type='owner')
+        else:
+            owners = User.objects.filter(id=request.user.id)
+        return [(u.id, f"{u.first_name} {u.last_name}") for u in owners]
 
     def queryset(self, request, queryset):
         if self.value():
@@ -21,24 +21,12 @@ class OwnerFilter(SimpleListFilter):
         return queryset
 
 
-@admin.register(Province)
-class ProvinceAdmin(admin.ModelAdmin):
-    list_display = ['name', 'code']
-    search_fields = ['name', 'code']
-
-
-@admin.register(City)
-class CityAdmin(admin.ModelAdmin):
-    list_display = ['name', 'province', 'code']
-    list_filter = ['province']
-    search_fields = ['name', 'code']
-
-
 @admin.register(Business)
 class BusinessAdmin(admin.ModelAdmin):
     list_display = ['name', 'get_owner_name', 'province', 'city', 'phone', 'is_approved']
-    list_filter = [OwnerFilter, 'province', 'city', 'is_approved']
+    list_filter = [OwnerFilter, 'province', 'is_approved']
     search_fields = ['name', 'owner__phone_number', 'phone', 'address']
+    raw_id_fields = ['owner', 'province']
     
     fieldsets = (
         ('اطلاعات مالک', {
@@ -74,13 +62,32 @@ class BusinessAdmin(admin.ModelAdmin):
     
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'owner':
-            from Users.models import User
-            # فقط کاربران نوع owner را نمایش بده
             kwargs['queryset'] = User.objects.filter(user_type='owner')
-            # استفاده از to_field_name برای نمایش نام
-            kwargs['to_field_name'] = 'id'  # یا 'phone_number'
+        
+        if db_field.name == 'city':
+            province_id = request.GET.get('province')
+            if province_id:
+                kwargs['queryset'] = City.objects.filter(province_id=province_id)
+            else:
+                kwargs['queryset'] = City.objects.none()
+        
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
+    
+    class Media:
+        js = ('admin/js/city_filter.js',)
+        
+        
+@admin.register(Province)
+class ProvinceAdmin(admin.ModelAdmin):
+    list_display = ['name', 'code']
+    search_fields = ['name', 'code']
 
+
+@admin.register(City)
+class CityAdmin(admin.ModelAdmin):
+    list_display = ['name', 'province', 'code']
+    list_filter = ['province']
+    search_fields = ['name', 'code']
 
     
 @admin.register(BusinessHours)

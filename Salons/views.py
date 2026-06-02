@@ -96,17 +96,16 @@ class ProvinceListView(CachePageMixin, DynamicFieldsMixin, viewsets.ReadOnlyMode
 
 
 # ========== CityListView ==========
-class CityListView(CachePageMixin, DynamicFieldsMixin, viewsets.ReadOnlyModelViewSet):
-    """
-    لیست شهرها (اختیاری با فیلتر استان)
-    """
+class CityListView(DynamicFieldsMixin, viewsets.ReadOnlyModelViewSet):
+    queryset = City.objects.all().select_related('province')
     serializer_class = CitySerializer
     permission_classes = [AllowAny]
     pagination_class = None
 
     def get_queryset(self):
-        queryset = City.objects.all().select_related('province')
-        if province_id := self.request.query_params.get('province'):
+        queryset = super().get_queryset()
+        province_id = self.request.query_params.get('province')
+        if province_id:
             queryset = queryset.filter(province_id=province_id)
         return queryset
 
