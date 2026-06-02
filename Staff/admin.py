@@ -4,7 +4,7 @@ from django import forms
 from .models import Staff, StaffLeave, StaffWorkLog, StaffWorkingDay  # ← اضافه شد
 from Salons.models import Business
 from Services.models import Service
-
+from django.utils import timezone
 
 class StaffWorkingDayInline(admin.TabularInline):
     """نمایش و مدیریت روزهای کاری پرسنل"""
@@ -161,6 +161,28 @@ class StaffAdmin(admin.ModelAdmin):
         form = super().get_form(request, obj, **kwargs)
         form._request = request
         return form
+    
+    def delete_model(self, request, obj):
+        from Customers.models import Appointment
+        
+        # بررسی نوبت‌های آینده
+        future_appointments = Appointment.objects.filter(
+            staff=obj,
+            appointment_date__gte=timezone.now().date(),
+            status__in=['pending', 'confirmed']
+        )
+        
+        if future_appointments.exists():
+            self.message_user(
+                request, 
+                f"این کارمند دارای {future_appointments.count()} نوبت آینده است، ابتدا نوبت‌ها را لغو یا منتقل کنید", 
+                level='ERROR'
+            )
+            return
+        
+        obj.delete()
+        self.message_user(request, "کارمند با موفقیت حذف شد", level='SUCCESS')
+        
     
 @admin.register(StaffLeave)
 class StaffLeaveAdmin(admin.ModelAdmin):

@@ -4,7 +4,7 @@ from django.contrib.admin import SimpleListFilter
 from django.contrib import messages
 from .models import ServiceCategory, Service ,CustomerServiceReminder
 from Salons.models import Business
-
+from Customers.models import Appointment
 
 class BusinessFilterForService(SimpleListFilter):
     title = 'سالن'
@@ -82,7 +82,7 @@ class ServiceCategoryAdmin(admin.ModelAdmin):
 class ServiceAdmin(admin.ModelAdmin):
     list_display = ['name', 'business', 'category', 'price', 'duration_minutes', 'is_active', 'is_periodic', 'reminder_days']
     list_filter = [BusinessFilterForService, 'category', 'is_active', 'is_periodic']
-    search_fields = ['name']
+    search_fields = ['name','description']
     
     fieldsets = (
         ('اطلاعات پایه', {
@@ -152,6 +152,25 @@ class ServiceAdmin(admin.ModelAdmin):
                 return
         super().save_model(request, obj, form, change)
         
+    def delete_model(self, request, obj):
+        # بررسی استفاده در نوبت‌ها
+        used_in_appointments = Appointment.objects.filter(services=obj).exists()
+        
+        if used_in_appointments:
+            self.message_user(
+                request,
+                "این سرویس در نوبت‌ها استفاده شده است، نمی‌توان آن را حذف کرد. در صورت نیاز، آن را غیرفعال کنید.",
+                level='ERROR'
+            )
+            return
+        
+        obj.delete()
+        self.message_user(request, "سرویس با موفقیت حذف شد", level='SUCCESS')    
+        
+    def delete_queryset(self, request, queryset):
+        for obj in queryset:
+            self.delete_model(request, obj)
+    
 @admin.register(CustomerServiceReminder)
 class CustomerServiceReminderAdmin(admin.ModelAdmin):
     list_display = ['id', 'customer', 'service', 'next_reminder_date', 'reminder_sent', 'status']

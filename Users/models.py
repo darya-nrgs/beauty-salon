@@ -40,7 +40,7 @@ class User(TimeStampedModel,AbstractUser):
     last_name = models.CharField(max_length=100, null=True, blank=True, verbose_name='نام خانوادگی')
     user_type = models.CharField(max_length=20, choices=USER_TYPE_CHOICES, default='owner')
     phone_number = models.CharField(max_length=11,unique=True,validators=[RegexValidator(regex=r'^09\d{9}$',message='شماره موبایل باید با 09 شروع شود و 11 رقم باشد')])
-    national_code = models.CharField(max_length=10,validators=[RegexValidator(regex=r'^\d{10}$',message='کد ملی باید 10 رقم باشد')])
+    national_code = models.CharField(max_length=10,unique=True,validators=[RegexValidator(regex=r'^\d{10}$',message='کد ملی باید 10 رقم باشد')])
     
     # وضعیت احراز هویت
     is_phone_verified = models.BooleanField(default=False, verbose_name='تأیید شماره تماس')

@@ -1,12 +1,12 @@
 from rest_framework import serializers
 from drf_dynamic_fields import DynamicFieldsMixin
 from django.utils import timezone
-from .models import Customer, Appointment,ServiceRating, CustomerBusiness
+from .models import Customer, Appointment,ServiceRating, CustomerBusiness, Payment
 from Staff.serializers import StaffSerializer
 from Services.models import Service
 from datetime import datetime, timedelta,date  
 from django.db.models import Sum 
-
+from Staff.models import Staff
 class CustomerSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
     businesses_info = serializers.SerializerMethodField()
@@ -71,13 +71,19 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         required=False
     )
     staff = StaffSerializer(read_only=True)
+    staff_id = serializers.PrimaryKeyRelatedField(
+        source='staff',
+        queryset=Staff.objects.all(),
+        write_only=True,
+        required=False
+    )
     customer_info = serializers.SerializerMethodField()
     
     class Meta:
         model = Appointment
         fields = ['id', 'customer', 'customer_info', 'services', 'services_names',
                   'staff', 'staff_name', 'appointment_date', 'appointment_time', 
-                  'has_deposit', 'deposit_amount', 'status', 'status_display', 
+                  'has_deposit','staff_id', 'deposit_amount', 'status', 'status_display', 
                   'notes', 'cancellation_reason', 'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at', 'status', 'status_display']
     
@@ -107,6 +113,7 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
     def validate(self, data):
         business = self.context.get('business')
         
+        #: انتخاب مشتری اجباری
         if not data.get('customer'):
             raise serializers.ValidationError({'customer': 'انتخاب مشتری الزامی است'})
         
@@ -119,10 +126,16 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
                         'services': f"خدمات '{service.name}' متعلق به سالن شما نیست"
                     })
                 total_duration += service.duration_minutes
+
+        #: حداقل یک سرویس
+        if not data.get('services'):
+            raise serializers.ValidationError({'services': 'حداقل یک سرویس باید انتخاب شود'})
         
+        # بررسی تعلق پرسنل به سالن
         if data.get('staff') and data['staff'].business != business:
             raise serializers.ValidationError({'staff': 'این پرسنل متعلق به سالن شما نیست'})
         
+        # اعتبارسنجی بیعانه
         if data.get('has_deposit') and not data.get('deposit_amount'):
             raise serializers.ValidationError({'deposit_amount': 'مبلغ بیعانه الزامی است'})
         
@@ -131,23 +144,30 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         
         appointment_date = data.get('appointment_date')
         appointment_time = data.get('appointment_time')
+        staff = data.get('staff')
         
+        if not staff:
+            raise serializers.ValidationError({'staff_id': 'انتخاب کارمند الزامی است'})
+        customer = data.get('customer')
+        
+        #: تاریخ نوبت در گذشته نباشد
         if appointment_date and appointment_date < timezone.now().date():
             raise serializers.ValidationError({'appointment_date': 'تاریخ نوبت نمی‌تواند گذشته باشد'})
         
+        #: ساعت معتبر
         if appointment_time:
             time_str = appointment_time.strftime('%H:%M')
             if time_str < '08:00' or time_str > '22:00':
                 raise serializers.ValidationError({'appointment_time': 'ساعت نوبت باید بین ۸:۰۰ تا ۲۲:۰۰ باشد'})
         
-        # ✅ اعتبارسنجی تداخل نوبت‌ها (جدید)
-        if appointment_date and appointment_time and data.get('staff'):
+        #: عدم همپوشانی نوبت‌های کارمند
+        if appointment_date and appointment_time and staff:
             start_datetime = datetime.combine(appointment_date, appointment_time)
             end_datetime = start_datetime + timedelta(minutes=total_duration)
             
             overlapping = Appointment.objects.filter(
                 business=business,
-                staff=data['staff'],
+                staff=staff,
                 appointment_date=appointment_date,
                 status__in=['pending', 'confirmed']
             ).exclude(pk=self.instance.pk if self.instance else None)
@@ -158,29 +178,32 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
                 existing_end = existing_start + timedelta(minutes=existing_duration)
                 
                 if start_datetime < existing_end and end_datetime > existing_start:
-                    staff_name = data['staff'].first_name or data['staff'].first_name
+                    staff_name = staff.first_name or staff.first_name
                     raise serializers.ValidationError({
                         'appointment_time': f'این زمان با نوبت دیگر برای پرسنل {staff_name} تداخل دارد'
                     })
-        appointment_date = data.get('appointment_date')
-        appointment_time = data.get('appointment_time')
-        staff = data.get('staff')
+        # ============================================
+        # : فاصله استراحت بین نوبت‌ها
+        # ============================================
+        from django.conf import settings
+        BREAK_TIME_MINUTES = getattr(settings, 'APPOINTMENT_BREAK_TIME', 15)  # 15 دقیقه پیش‌فرض
         
-        # ============================================
-        # ✅ اعتبارسنجی باز بودن سالن در آن روز و ساعت
-        # ============================================
+        if staff and appointment_date and appointment_time:
+            if not Appointment.has_break_time(business, staff, appointment_date, appointment_time, BREAK_TIME_MINUTES):
+                raise serializers.ValidationError({
+                    'appointment_time': f'باید حداقل {BREAK_TIME_MINUTES} دقیقه فاصله استراحت بین نوبت‌ها رعایت شود'
+                })
+        
+        # : اعتبارسنجی باز بودن سالن
         if business and appointment_date and appointment_time:
             from Salons.models import BusinessHours
             
-            # بررسی باز بودن سالن در آن روز
             if not BusinessHours.is_business_open_on_date(business, appointment_date):
                 raise serializers.ValidationError({
                     'appointment_date': f'سالن در تاریخ {appointment_date} تعطیل است'
                 })
             
-            # بررسی ساعات کاری سالن
             if not BusinessHours.is_time_in_business_hours(business, appointment_date, appointment_time):
-                # دریافت ساعات کاری برای نمایش در خطا
                 day_of_week = appointment_date.weekday()
                 try:
                     hours = BusinessHours.objects.get(business=business, day=day_of_week)
@@ -194,19 +217,15 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
                         'appointment_time': 'ساعت کاری سالن برای این روز مشخص نشده است'
                     })
         
-        # ============================================
-        # ✅ اعتبارسنجی روزهای کاری پرسنل
-        # ============================================
+        # : اعتبارسنجی روزهای کاری پرسنل
         if staff and appointment_date and appointment_time:
-            from Staff.models import StaffWorkingDay
+            from Staff.models import StaffWorkingDay, StaffLeave
             
-            # بررسی اینکه پرسنل در آن روز کار می‌کند
             if not StaffWorkingDay.is_staff_working_on_date(staff, appointment_date):
                 raise serializers.ValidationError({
                     'staff': f'پرسنل {staff.first_name} {staff.last_name} در روز {appointment_date} کار نمی‌کند'
                 })
             
-            # بررسی ساعت کاری پرسنل
             if not StaffWorkingDay.is_time_in_staff_working_hours(staff, appointment_date, appointment_time):
                 day_of_week = appointment_date.weekday()
                 try:
@@ -221,6 +240,41 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
                         'staff': f'ساعت کاری پرسنل {staff.first_name} {staff.last_name} برای این روز مشخص نشده است'
                     })
             
+            # بررسی مرخصی کارمند
+            if StaffLeave.objects.filter(
+                staff=staff,
+                status='approved',
+                start_date__lte=appointment_date,
+                end_date__gte=appointment_date
+            ).exists():
+                raise serializers.ValidationError({
+                    'staff': f'پرسنل {staff.first_name} {staff.last_name} در تاریخ {appointment_date} در مرخصی است'
+                })
+        
+        # ============================================
+        #  عدم ثبت نوبت تکراری مشتری در یک زمان
+        # ============================================
+        if customer and appointment_date and appointment_time:
+            start_datetime = datetime.combine(appointment_date, appointment_time)
+            end_datetime = start_datetime + timedelta(minutes=total_duration)
+            
+            overlapping_customer = Appointment.objects.filter(
+                business=business,
+                customer=customer,
+                appointment_date=appointment_date,
+                status__in=['pending', 'confirmed']
+            ).exclude(pk=self.instance.pk if self.instance else None)
+            
+            for existing in overlapping_customer:
+                existing_start = datetime.combine(existing.appointment_date, existing.appointment_time)
+                existing_duration = existing.services.aggregate(total=Sum('duration_minutes'))['total'] or 0
+                existing_end = existing_start + timedelta(minutes=existing_duration)
+                
+                if start_datetime < existing_end and end_datetime > existing_start:
+                    raise serializers.ValidationError({
+                        'appointment_time': 'این مشتری در این زمان نوبت فعال دیگری دارد'
+                    })
+        
         return data
     
     def create(self, validated_data):
@@ -237,7 +291,6 @@ class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         if services is not None:
             instance.services.set(services)
         return instance
-        
 
 class CustomerBusinessSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # ← اضافه کنید
     customer_name = serializers.SerializerMethodField()
@@ -274,3 +327,40 @@ class ServiceRatingSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
     
     def get_business_name(self, obj):
         return obj.appointment.business.name if obj.appointment.business else None
+    
+    
+class PaymentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
+    appointment_id = serializers.IntegerField(source='appointment.id', read_only=True)
+    method_display = serializers.CharField(source='get_method_display', read_only=True)
+    
+    class Meta:
+        model = Payment
+        fields = ['id', 'appointment', 'appointment_id', 'amount', 'method', 
+                  'method_display', 'transaction_id', 'payment_date', 'is_verified']
+        read_only_fields = ['id', 'payment_date']
+    
+    # : مبلغ بزرگتر از صفر
+    def validate_amount(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("مبلغ پرداختی باید بزرگتر از صفر باشد")
+        return value
+    
+    # : مبلغ بیشتر از فاکتور نباشد
+    def validate(self, data):
+        appointment = data.get('appointment')
+        amount = data.get('amount')
+        
+        if appointment and amount:
+            total_price = appointment.total_price
+            if amount > total_price:
+                raise serializers.ValidationError({
+                    'amount': f'مبلغ پرداختی ({amount}) نمی‌تواند بیشتر از مبلغ فاکتور ({total_price}) باشد'
+                })
+        
+        # عدم ثبت پرداخت تکراری
+        if appointment and Payment.objects.filter(appointment=appointment).exists():
+            raise serializers.ValidationError({
+                'appointment': 'برای این نوبت قبلاً پرداخت ثبت شده است'
+            })
+        
+        return data

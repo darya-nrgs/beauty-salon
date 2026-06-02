@@ -6,7 +6,7 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 from django.http import HttpResponseRedirect
 from django.urls import reverse
-from .models import Customer, Appointment, CustomerBusiness
+from .models import Customer,Payment, Appointment, CustomerBusiness
 from Salons.models import Business
 from Staff.models import Staff
 from Services.models import Service
@@ -256,3 +256,11 @@ class CustomerBusinessAdmin(admin.ModelAdmin):
     list_filter = ['business']
     search_fields = ['customer__first_name', 'customer__last_name', 'customer__phone_number']
     raw_id_fields = ['customer']
+    
+    
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ['appointment', 'amount', 'method', 'payment_date', 'is_verified']
+    list_filter = ['method', 'is_verified', 'payment_date']
+    search_fields = ['appointment__customer__first_name', 'appointment__customer__last_name']
+    raw_id_fields = ['appointment']  

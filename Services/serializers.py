@@ -73,3 +73,22 @@ class ServiceSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # ←
         if instance.business != business:
             raise serializers.ValidationError("شما اجازه ویرایش این خدمات را ندارید")
         return super().update(instance, validated_data)
+    
+    def validate_name(self, value):
+        business = self.context.get('business')
+        if not business:
+            raise serializers.ValidationError("شناسه سالن یافت نشد")
+        
+        # بررسی تکراری بودن نام سرویس در همان سالن
+        queryset = Service.objects.filter(
+            business=business, 
+            name__iexact=value
+        )
+        
+        if self.instance:
+            queryset = queryset.exclude(pk=self.instance.pk)
+        
+        if queryset.exists():
+            raise serializers.ValidationError("یک سرویس با این نام قبلاً در این سالن ثبت شده است")
+        
+        return value

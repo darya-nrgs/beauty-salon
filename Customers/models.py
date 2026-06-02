@@ -1,8 +1,7 @@
 from django.db import models
 from Salons.models import Business
 from Staff.models import Staff
-from datetime import date
-
+from datetime import timedelta,datetime,date
 from Services.models import Service
 from django.db.models import Sum, F, Value, DecimalField
 from django.db.models.functions import Coalesce
@@ -92,6 +91,8 @@ class Appointment(TimeStampedModel,models.Model):
     cancellation_reason = models.TextField(null=True, blank=True)
     
     class Meta:
+        # جلوگیری از نوبت تکراری برای یک مشتری در یک زمان
+        unique_together = ['business', 'customer', 'appointment_date', 'appointment_time']
         db_table = 'appointments'
         ordering = ['-appointment_date', '-appointment_time']
     
@@ -117,6 +118,49 @@ class Appointment(TimeStampedModel,models.Model):
         # فقط اطلاعات ساده - بدون دسترسی به services که باعث recursion می‌شود
         customer_name = f"{self.customer.first_name} {self.customer.last_name}" if self.customer and self.customer.first_name else "بدون مشتری"
         return f"{customer_name} - {self.appointment_date}"
+
+    @classmethod
+    def has_break_time(cls, business, staff, appointment_date, appointment_time, duration_minutes=30):
+        """
+        بررسی فاصله استراحت بین نوبت‌ها
+        duration_minutes: حداقل فاصله زمانی مورد نیاز (دقیقه)
+        """
+        appointment_start = datetime.combine(appointment_date, appointment_time)
+        appointment_end = appointment_start + timedelta(minutes=duration_minutes)
+        
+        # پیدا کردن نوبت‌های قبل و بعد
+        previous_appointments = Appointment.objects.filter(
+            business=business,
+            staff=staff,
+            appointment_date=appointment_date,
+            appointment_time__lt=appointment_time,
+            status__in=['pending', 'confirmed']
+        ).order_by('-appointment_time').first()
+        
+        next_appointments = Appointment.objects.filter(
+            business=business,
+            staff=staff,
+            appointment_date=appointment_date,
+            appointment_time__gt=appointment_time,
+            status__in=['pending', 'confirmed']
+        ).order_by('appointment_time').first()
+        
+        break_time = timedelta(minutes=duration_minutes)
+        
+        if previous_appointments:
+            prev_start = datetime.combine(previous_appointments.appointment_date, previous_appointments.appointment_time)
+            prev_duration = previous_appointments.services.aggregate(total=Sum('duration_minutes'))['total'] or 0
+            prev_end = prev_start + timedelta(minutes=prev_duration)
+            if appointment_start - prev_end < break_time:
+                return False
+        
+        if next_appointments:
+            next_start = datetime.combine(next_appointments.appointment_date, next_appointments.appointment_time)
+            if next_start - appointment_end < break_time:
+                return False
+        
+        return True
+
 
 class ServiceRating(models.Model):
     appointment = models.OneToOneField(
@@ -153,3 +197,31 @@ class ServiceRating(models.Model):
     
     def __str__(self):
         return f"{self.customer} - {self.appointment} - {self.rating}⭐"
+    
+
+class Payment(models.Model):
+    PAYMENT_METHOD_CHOICES = [
+        ('cash', 'نقدی'),
+        ('card', 'کارت بانکی'),
+        ('online', 'آنلاین'),
+        ('deposit', 'بیعانه'),
+    ]
+    
+    appointment = models.OneToOneField(
+        Appointment, 
+        on_delete=models.CASCADE, 
+        related_name='payment'
+    )
+    amount = models.PositiveIntegerField(verbose_name="مبلغ پرداختی")
+    method = models.CharField(max_length=20, choices=PAYMENT_METHOD_CHOICES, verbose_name="روش پرداخت")
+    transaction_id = models.CharField(max_length=100, null=True, blank=True, verbose_name="شماره تراکنش")
+    payment_date = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ پرداخت")
+    is_verified = models.BooleanField(default=False, verbose_name="تأیید شده")
+    
+    class Meta:
+        db_table = 'payments'
+        verbose_name = 'پرداخت'
+        verbose_name_plural = 'پرداخت‌ها'
+    
+    def __str__(self):
+        return f"{self.appointment} - {self.amount} - {self.method}"
