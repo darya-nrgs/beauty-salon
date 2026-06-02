@@ -1,21 +1,20 @@
 from rest_framework import serializers
-from drf_dynamic_fields import DynamicFieldsMixin  # ← اضافه کنید
+from drf_dynamic_fields import DynamicFieldsMixin
 from django.utils import timezone
 from .models import Customer, Appointment,ServiceRating, CustomerBusiness
-from Services.serializers import ServiceSerializer
 from Staff.serializers import StaffSerializer
 from Services.models import Service
-from datetime import datetime, timedelta  # ✅ اضافه کن
-from django.db.models import Sum  # ✅ اضافه کن
+from datetime import datetime, timedelta,date  
+from django.db.models import Sum 
 
-class CustomerSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # ← اضافه کنید
+class CustomerSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
     full_name = serializers.SerializerMethodField()
     businesses_info = serializers.SerializerMethodField()
     
     class Meta:
         model = Customer
         fields = ['id', 'first_name', 'last_name', 'full_name', 'phone_number', 
-                  'gender', 'notes', 'total_visits', 'total_spent', 
+                  'gender', 'birth_date', 'notes', 'total_visits', 'total_spent', 
                   'rating', 'businesses_info', 'created_at', 'updated_at']
         read_only_fields = ['id', 'total_visits', 'total_spent', 'rating', 'businesses_info', 'created_at', 'updated_at']
     
@@ -31,6 +30,11 @@ class CustomerSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # �
             raise serializers.ValidationError("شماره موبایل نامعتبر است")
         return value
     
+    def validate_birth_date(self, value):
+        if value and value > date.today():
+            raise serializers.ValidationError("تاریخ تولد نمی‌تواند در آینده باشد")
+        return value
+    
     def validate(self, data):
         business = self.context.get('business')
         if not business:
@@ -39,23 +43,24 @@ class CustomerSerializer(DynamicFieldsMixin, serializers.ModelSerializer):  # �
         # بررسی یکتایی شماره موبایل در همان سالن (فقط برای ایجاد جدید)
         phone_number = data.get('phone_number')
         if phone_number and self.instance is None:
-            # بررسی وجود مشتری با این شماره در کل سیستم
             existing_customer = Customer.objects.filter(phone_number=phone_number).first()
             if existing_customer:
-                # اگر مشتری وجود دارد اما به این business متصل نیست، اشکالی ندارد
                 if not existing_customer.businesses.filter(id=business.id).exists():
-                    # می‌توانیم مشتری موجود را به business متصل کنیم یا خطا بدهیم
-                    # گزینه 1: خطا بدهید
                     raise serializers.ValidationError({
                         'phone_number': 'این شماره تماس قبلاً ثبت شده است. اگر صاحب آن هستید، از بخش جستجو استفاده کنید.'
                     })
-                    # گزینه 2: اتصال خودکار (اگر می‌خواهید)
-                    # existing_customer.businesses.add(business)
-                    # return data
+        birth_date = data.get('birth_date')
+        if birth_date:
+            today = date.today()
+            age = today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))
+            if age > 120:
+                raise serializers.ValidationError({'birth_date': 'تاریخ تولد نامعتبر است'})
+            if age < 10:
+                raise serializers.ValidationError({'birth_date': 'سن مشتری باید بیشتر از 10 سال باشد'})
         
         return data
-
-
+    
+    
 class AppointmentSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
     staff_name = serializers.SerializerMethodField()
     status_display = serializers.CharField(source='get_status_display', read_only=True)

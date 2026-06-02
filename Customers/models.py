@@ -1,6 +1,8 @@
 from django.db import models
 from Salons.models import Business
 from Staff.models import Staff
+from datetime import date
+
 from Services.models import Service
 from django.db.models import Sum, F, Value, DecimalField
 from django.db.models.functions import Coalesce
@@ -20,7 +22,7 @@ class Customer(CreatedByModel,TimeStampedModel,models.Model):
     total_visits = models.PositiveIntegerField(default=0)
     total_spent = models.PositiveIntegerField(default=0)
     rating = models.FloatField(default=0)
-    
+    birth_date = models.DateField(null=True, blank=True, verbose_name="تاریخ تولد",validators=[MaxValueValidator(limit_value=date.today, message="تاریخ تولد نمی‌تواند در آینده باشد")])                              
     class Meta:
         db_table = 'customers'
         # unique_together = ['business', 'phone_number']

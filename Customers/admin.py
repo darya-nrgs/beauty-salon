@@ -61,11 +61,13 @@ class BusinessFilterForAppointment(SimpleListFilter):
 
 @admin.register(Customer)
 class CustomerAdmin(admin.ModelAdmin):
-    list_display = ['first_name', 'last_name', 'phone_number', 'get_businesses', 'total_visits', 'total_spent']
-    list_filter = [BusinessFilterForCustomer, 'gender']
+    list_display = ['first_name', 'last_name', 'phone_number', 'birth_date', 'get_businesses', 'total_visits', 'total_spent']
+    list_filter = [BusinessFilterForCustomer, 'gender', 'birth_date']
     search_fields = ['first_name', 'last_name', 'phone_number']
     readonly_fields = ['total_visits', 'total_spent', 'rating', 'created_at', 'updated_at']
-    fields = ['first_name', 'last_name', 'phone_number', 'gender', 'notes']
+    
+    fields = ['first_name', 'last_name', 'phone_number', 'gender', 'birth_date', 'notes']
+    
     inlines = [CustomerBusinessInline]
     
     def get_businesses(self, obj):
